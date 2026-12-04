@@ -69,13 +69,43 @@ final class RoxDailyUITests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
 
         // News: every topic renders, and the live feed returns stories
-        app.tabBars.buttons["News"].tap()
+        app.tabBars.buttons["Today"].tap()
+        app.buttons["News"].tap()
         XCTAssertTrue(app.staticTexts["Latest in Atlanta"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Race finder and tickets"].exists)
         app.buttons["All News"].tap()
         XCTAssertTrue(app.staticTexts["Latest"].waitForExistence(timeout: 5))
         let story = app.images["arrow.up.right"].firstMatch
         XCTAssertTrue(story.waitForExistence(timeout: 30), "Live news feed returned no stories")
+
+        app.buttons["Close news"].tap()
+
+        // Timer: Tabata counts down from its get-ready split, pauses and resets
+        app.tabBars.buttons["Timer"].tap()
+        XCTAssertTrue(app.staticTexts["Routines"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["4:10"].exists, "Tabata should total 4:10")
+        XCTAssertTrue(app.staticTexts["45:10"].exists, "EMOM should total 45 minutes plus the get-ready")
+        app.buttons["routine-Tabata"].tap()
+        let timerClock = app.staticTexts["timerClock"]
+        XCTAssertTrue(timerClock.waitForExistence(timeout: 5))
+        XCTAssertEqual(timerClock.label, "00:10")
+        app.buttons["Start timer"].tap()
+        sleep(3)
+        app.buttons["Pause timer"].tap()
+        let held = timerClock.label
+        XCTAssertNotEqual(held, "00:10", "Timer should have counted down")
+        sleep(2)
+        XCTAssertEqual(timerClock.label, held, "Timer should hold while paused")
+        app.buttons["Next split"].tap()
+        XCTAssertTrue(app.staticTexts["Work"].waitForExistence(timeout: 3))
+        XCTAssertEqual(timerClock.label, "00:20")
+        XCTAssertTrue(app.staticTexts["Round 1 of 8"].exists)
+        app.buttons["Next split"].tap()
+        XCTAssertTrue(app.staticTexts["Rest"].waitForExistence(timeout: 3))
+        app.buttons["Reset timer"].tap()
+        XCTAssertEqual(timerClock.label, "00:10")
+        app.buttons["Close timer"].tap()
+        XCTAssertTrue(app.staticTexts["Recent"].waitForExistence(timeout: 5), "A run with a finished round should be logged")
 
         // Race: pacing card and a station guide
         app.tabBars.buttons["Race"].tap()

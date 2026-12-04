@@ -3,6 +3,7 @@ import SwiftUI
 struct TodayView: View {
     @EnvironmentObject var store: Store
     @State private var showSettings = false
+    @State private var showNews = false
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -20,6 +21,9 @@ struct TodayView: View {
                                 .font(.subheadline).foregroundStyle(Theme.muted)
                         }
                         Spacer()
+                        Button { showNews = true } label: { CircleIcon(symbol: "newspaper") }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("News")
                         Button { showSettings = true } label: { CircleIcon(symbol: "gearshape") }
                             .buttonStyle(.plain)
                             .accessibilityLabel("Settings")
@@ -56,6 +60,7 @@ struct TodayView: View {
                 if let w = store.workout(id: id) { WorkoutDetailView(workout: w) }
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
+            .sheet(isPresented: $showNews) { NewsView() }
         }
     }
 

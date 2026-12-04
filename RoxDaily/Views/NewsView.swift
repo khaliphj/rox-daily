@@ -3,6 +3,7 @@ import SwiftUI
 struct NewsView: View {
     @EnvironmentObject var store: Store
     @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
     @State private var topic: NewsTopic = .local
     @State private var cache: [NewsTopic: [NewsItem]] = [:]
     @State private var loadingTopic: NewsTopic?
@@ -17,7 +18,13 @@ struct NewsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("News").font(.largeTitle.weight(.bold)).foregroundStyle(Theme.ink)
+                    HStack {
+                        Text("News").font(.largeTitle.weight(.bold)).foregroundStyle(Theme.ink)
+                        Spacer()
+                        Button { dismiss() } label: { CircleIcon(symbol: "xmark") }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Close news")
+                    }
                     SegmentedPills(options: NewsTopic.allCases, selection: $topic) { $0.title(city: city) }
 
                     if topic == .local || topic == .events {
