@@ -19,7 +19,7 @@ struct PlanView: View {
                                 .font(.subheadline.weight(.semibold))
                             }
                         }
-                        SegmentedPills(options: ["Plan", "For Time"], selection: $tab) { $0 }
+                        SegmentedPills(options: ["Plan", "Extras"], selection: $tab) { $0 }
 
                         if tab == "Plan" {
                             VStack(alignment: .leading, spacing: 16) {
@@ -72,6 +72,8 @@ struct PlanView: View {
                 Spacer()
                 Text("\(store.done(in: week))/\(week.sessions)").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.muted)
             }
+            Text("\(week.liftCount) lifts · \(week.runCount) runs · about \(Fmt.dist(week.km, imperial: store.profile?.imperial ?? true)) of running")
+                .font(.caption).foregroundStyle(Theme.muted)
             Card {
                 VStack(spacing: 0) {
                     ForEach(Array(week.days.enumerated()), id: \.element.id) { i, day in

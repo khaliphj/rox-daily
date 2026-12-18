@@ -21,18 +21,28 @@ enum NewsTopic: String, CaseIterable, Identifiable {
     func title(city: String) -> String {
         switch self {
         case .local: return city
-        case .events: return "Events"
-        case .workouts: return "Workouts"
-        case .world: return "All News"
+        case .events: return "Hybrid"
+        case .workouts: return "Running"
+        case .world: return "Strength"
         }
     }
 
     func query(city: String) -> String {
         switch self {
-        case .local: return "HYROX \(city)"
-        case .events: return "HYROX (\(city) OR Georgia) (race OR event OR tickets OR registration)"
-        case .workouts: return "HYROX (workout OR training OR \"training plan\")"
-        case .world: return "HYROX"
+        case .local: return "\(city) (marathon OR \"half marathon\" OR 10K OR \"road race\" OR \"running club\")"
+        case .events: return "\"hybrid training\" OR \"hybrid athlete\""
+        case .workouts: return "running (marathon OR \"half marathon\" OR 10K) training"
+        case .world: return "\"strength training\" OR powerlifting OR deadlift OR squat"
+        }
+    }
+
+    /// A headline must mention one of these to be shown.
+    var keywords: [String] {
+        switch self {
+        case .local: return ["marathon", "run", "10k", "5k", "race"]
+        case .events: return ["hybrid"]
+        case .workouts: return ["run", "marathon", "10k", "5k"]
+        case .world: return ["strength", "lift", "squat", "deadlift", "bench", "barbell", "muscle"]
         }
     }
 
@@ -121,7 +131,7 @@ enum NewsService {
                 let (data, _) = try await URLSession.shared.data(for: request)
                 var seen = Set<String>()
                 let items = RSSParser.parse(data)
-                    .filter { $0.title.range(of: "hyrox", options: .caseInsensitive) != nil }
+                    .filter { item in topic.keywords.contains { item.title.range(of: $0, options: .caseInsensitive) != nil } }
                     .filter { seen.insert($0.link).inserted }
                 if !items.isEmpty {
                     let newest = items.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }

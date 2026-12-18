@@ -1,26 +1,42 @@
 import Foundation
 
-/// Builds the whole plan from a profile. Deterministic: the same profile always
-/// yields the same plan, so only completion logs need to be stored.
+/// A logged "easy" or "hard" rating that nudges one lift's working max from the following week.
+struct Tweak: Equatable {
+    let day: String
+    let lift: Lift
+    let pct: Double
+}
+
+/// Builds the whole plan from a profile. Deterministic: the same profile and ratings
+/// always yield the same plan, so only completion logs need to be stored.
 enum PlanGenerator {
 
-    private enum Slot { case strength, quality, easy, hybrid, long, support }
+    enum Slot { case lowerA, lowerB, upper, upperA, upperB, fullA, fullB, full, quality, easy, long }
 
-    /// Monday-first weekly layout for each training frequency.
-    private static func template(_ days: Int) -> [Slot?] {
-        switch days {
-        case ...3: return [nil, .quality, nil, .hybrid, nil, .long, nil]
-        case 4: return [.strength, .quality, nil, .hybrid, nil, .long, nil]
-        case 5: return [.strength, .quality, nil, .hybrid, .easy, .long, nil]
-        default: return [.strength, .quality, .easy, .hybrid, .support, .long, nil]
+    /// Monday-first weekly layout. Every layout keeps heavy legs at least two days before
+    /// the long run and never puts the hard run on the day after squats or deadlifts.
+    static func template(days: Int, bias: Bias) -> [Slot?] {
+        switch (min(max(days, 3), 6), bias) {
+        case (3, .endurance): return [.full, nil, .quality, nil, nil, .long, nil]
+        case (3, _): return [.fullA, nil, .fullB, nil, nil, .long, nil]
+        case (4, .strength): return [.lowerA, .upper, nil, .lowerB, nil, .long, nil]
+        case (4, .endurance): return [.quality, .full, nil, .easy, nil, .long, nil]
+        case (4, _): return [.quality, .fullA, nil, .fullB, nil, .long, nil]
+        case (5, .strength): return [.lowerA, .upperA, nil, .lowerB, .upperB, .long, nil]
+        case (5, .endurance): return [.quality, .fullA, .easy, .fullB, nil, .long, nil]
+        case (5, _): return [.lowerA, .upper, .quality, .lowerB, nil, .long, nil]
+        case (_, .strength): return [.lowerA, .upperA, .quality, .lowerB, .upperB, .long, nil]
+        case (_, .endurance): return [.quality, .fullA, .easy, .fullB, .easy, .long, nil]
+        default: return [.lowerA, .upper, .quality, .lowerB, .easy, .long, nil]
         }
     }
 
+    /// Phases counted back from a race.
     static func phases(totalWeeks n: Int) -> [Phase] {
         guard n > 1 else { return [.raceWeek] }
         guard n > 3 else { return Array(repeating: Phase.specific, count: n - 1) + [.raceWeek] }
         let r = n - 2
-        let specific = min(5, max(1, Int((Double(r) * 0.3).rounded())))
+        let specific = min(6, max(1, Int((Double(r) * 0.35).rounded())))
         let build = min(6, max(1, Int((Double(r) * 0.35).rounded())))
         let base = max(0, r - specific - build)
         return Array(repeating: .base, count: base)
@@ -29,44 +45,88 @@ enum PlanGenerator {
             + [.taper, .raceWeek]
     }
 
-    static func weeks(for p: Profile) -> [PlanWeek] {
+    /// Main-lift sets, reps and share of max for a week.
+    static func scheme(weekInBlock: Int, phase: Phase, deload: Bool, level: Level) -> LiftScheme {
+        if phase == .taper || phase == .raceWeek { return LiftScheme(sets: 2, reps: 3, pct: 0.8) }
+        if deload { return LiftScheme(sets: 3, reps: 3, pct: 0.75) }
+        // Before a race the sets come down and the load stays.
+        let trim = phase == .specific || level == .beginner ? 1 : 0
+        switch weekInBlock {
+        case 0: return LiftScheme(sets: 4 - trim, reps: 6, pct: 0.725)
+        case 1: return LiftScheme(sets: 4 - trim, reps: 5, pct: 0.775)
+        default: return LiftScheme(sets: 5 - trim - (phase == .specific ? 1 : 0), reps: 3, pct: 0.825)
+        }
+    }
+
+    static func weeks(for p: Profile, tweaks: [Tweak] = [], now: Date = Date()) -> [PlanWeek] {
         let start = Cal.monday(p.planStart)
+        let open = p.goal == .open
         let raceDay = Cal.day(p.raceDate)
-        let raceMonday = Cal.monday(raceDay)
-        let n = max(1, Cal.days(from: start, to: raceMonday) / 7 + 1)
-        let phaseList = phases(totalWeeks: n)
-        let slots = template(p.daysPerWeek)
+        let n: Int
+        let phaseList: [Phase]
+        if open {
+            // Rolling four-week blocks: always at least twelve weeks ahead of today.
+            let elapsed = max(0, Cal.days(from: start, to: now) / 7)
+            n = max(16, ((elapsed + 12) / 4 + 1) * 4)
+            phaseList = Array(repeating: Phase.base, count: 4) + Array(repeating: Phase.build, count: n - 4)
+        } else {
+            n = max(1, Cal.days(from: start, to: Cal.monday(raceDay)) / 7 + 1)
+            phaseList = phases(totalWeeks: n)
+        }
+        let slots = template(days: p.daysPerWeek, bias: p.bias)
+        // Loads stop climbing once the race-specific weeks begin.
+        let lastClimb = open ? n : (phaseList.firstIndex { $0 == .specific || $0 == .taper || $0 == .raceWeek } ?? n)
         var result: [PlanWeek] = []
         var phaseCounter: [Phase: Int] = [:]
+        var loadWeeks = 0
 
         for i in 0..<n {
             let phase = phaseList[i]
             let inPhase = phaseCounter[phase, default: 0]
             phaseCounter[phase] = inPhase + 1
-            let weeksToRace = n - 1 - i
+            let weeksToRace = open ? 99 : n - 1 - i
             let loading = phase == .base || phase == .build || phase == .specific
             let deload = loading && i % 4 == 3 && weeksToRace > 2
-            let ramp = n > 3 ? min(1, Double(i) / Double(max(1, n - 4))) : 1
             let weekStart = Cal.add(i * 7, to: start)
-            let b = Builder(p: p, phase: phase, week: i, inPhase: inPhase, weeksToRace: weeksToRace, deload: deload, ramp: ramp)
+            let weekKey = Cal.key(weekStart)
+
+            var maxes: [Lift: Double] = [:]
+            for lift in Lift.allCases {
+                let since = p.maxDates[lift.rawValue] ?? ""
+                let baseWeek = since.isEmpty ? 0 : max(0, Cal.days(from: start, to: Cal.date(since) ?? start) / 7)
+                let blocks = max(0, min(i, lastClimb) / 4 - min(baseWeek, lastClimb) / 4)
+                var factor = 1.0
+                for t in tweaks where t.lift == lift && t.day < weekKey && t.day > since { factor *= 1 + t.pct }
+                maxes[lift] = (p.max(lift) + Double(blocks) * lift.blockStep) * min(1.3, max(0.75, factor))
+            }
+            let scheme = scheme(weekInBlock: i % 4, phase: phase, deload: deload, level: p.level)
+            let test: Builder.Test? = open && deload ? ((i / 4) % 2 == 0 ? .run : .lift) : nil
+            let b = Builder(p: p, phase: phase, week: i, inPhase: inPhase, weeksToRace: weeksToRace, deload: deload,
+                            loadWeeks: loadWeeks, maxes: maxes, scheme: scheme, test: test)
+            if loading && !deload { loadWeeks += 1 }
 
             var days: [Workout] = []
             for d in 0..<7 {
                 let date = Cal.add(d, to: weekStart)
-                let toRace = Cal.days(from: date, to: raceDay)
+                let toRace = open ? 99 : Cal.days(from: date, to: raceDay)
                 let draft: Draft
                 if toRace < 0 {
-                    draft = toRace == -1 ? b.postRace() : b.rest("Recover. Easy walking and good food. Start thinking about the next one.")
+                    draft = toRace == -1 ? b.postRace() : b.rest("Recover. Easy walking and good food. Set your next goal in Settings when you are ready.")
                 } else if toRace <= 6 && phase == .raceWeek {
                     draft = b.raceWeekDay(toRace)
                 } else if let slot = slots[d] {
                     switch slot {
-                    case .strength: draft = b.strength()
+                    case .lowerA: draft = b.lower(.squat)
+                    case .lowerB: draft = b.lower(.deadlift)
+                    case .upper: draft = b.upper(i % 2 == 0 ? .bench : .press)
+                    case .upperA: draft = b.upper(.bench)
+                    case .upperB: draft = b.upper(.press)
+                    case .fullA: draft = b.full(.squat, .bench)
+                    case .fullB: draft = b.full(.deadlift, .press)
+                    case .full: draft = i % 2 == 0 ? b.full(.squat, .bench) : b.full(.deadlift, .press)
                     case .quality: draft = b.quality()
                     case .easy: draft = b.easyRun()
-                    case .hybrid: draft = b.hybrid()
                     case .long: draft = b.long()
-                    case .support: draft = b.support()
                     }
                 } else {
                     draft = b.rest(nil)
@@ -74,10 +134,10 @@ enum PlanGenerator {
                 days.append(Workout(
                     id: Cal.key(date), date: date, weekNumber: i + 1, phase: phase, isDeload: deload,
                     kind: draft.kind, title: draft.title, summary: draft.summary, minutes: draft.minutes,
-                    rpe: draft.rpe, blocks: draft.blocks, coachNote: draft.note
+                    rpe: draft.rpe, blocks: draft.blocks, coachNote: draft.note, lifts: draft.lifts, km: draft.km
                 ))
             }
-            result.append(PlanWeek(number: i + 1, phase: phase, isDeload: deload, start: weekStart, days: days))
+            result.append(PlanWeek(number: i + 1, phase: phase, isDeload: deload, start: weekStart, days: days, maxes: maxes, scheme: scheme))
         }
         return result
     }
@@ -91,23 +151,32 @@ struct Draft {
     let rpe: Int
     let blocks: [WorkoutBlock]
     let note: String?
+    var lifts: [Lift] = []
+    var km: Double = 0
 }
 
 // MARK: - Session builder
 
 struct Builder {
+    enum Test { case run, lift }
+
     let p: Profile
     let phase: Phase
     let week: Int
     let inPhase: Int
     let weeksToRace: Int
     let deload: Bool
-    /// 0 at the start of the plan, 1 at peak volume.
-    let ramp: Double
+    /// Full training weeks completed before this one; drives the long-run build.
+    let loadWeeks: Int
+    let maxes: [Lift: Double]
+    let scheme: LiftScheme
+    /// Open-ended plans end each block with a 5K time trial or a lift check.
+    let test: Test?
 
     var pace: Paces { Paces(fiveKSeconds: p.fiveKSeconds) }
-    var spec: RaceSpec { RaceSpec.of(p.division) }
-    private var scale: Double { p.level.volume * (deload ? 0.65 : 1) }
+    private var scale: Double { p.level.volume * (deload ? 0.7 : 1) }
+    /// 0 at the start of the plan, 1 after about three months.
+    private var ramp: Double { min(1, Double(loadWeeks) / 12) }
 
     /// Scaled count (reps, rounds).
     func n(_ x: Double) -> Int { max(1, Int((x * scale).rounded())) }
@@ -115,33 +184,10 @@ struct Builder {
     func q(_ x: Double, _ step: Double = 5) -> Int { max(Int(step), Int((x * scale / step).rounded() * step)) }
     private func lerp(_ a: Double, _ b: Double) -> Double { a + (b - a) * ramp }
 
-    // MARK: Movements with equipment substitutions
-
-    func ski(_ m: Int) -> String {
-        if p.hasSkiErg { return "\(m) m SkiErg" }
-        if p.hasRower { return "\(m) m row (SkiErg swap)" }
-        return "\(max(10, m / 10)) ball slams or band pull-downs (SkiErg swap)"
-    }
-    func row(_ m: Int) -> String {
-        if p.hasRower { return "\(m) m row" }
-        if p.hasSkiErg { return "\(m) m SkiErg (rower swap)" }
-        return "\(max(1, m / 250)) min hard on a bike or any cardio machine (rower swap)"
-    }
-    func push(_ m: Int, _ pct: Double = 1) -> String {
-        if p.hasSled { return "\(m) m sled push @ \(Fmt.kg((spec.sledPush * pct / 2.5).rounded() * 2.5))" }
-        return "\(m) m heavy walking lunges, or \(m * 2) s pushing an unpowered treadmill belt (sled push swap)"
-    }
-    func pull(_ m: Int, _ pct: Double = 1) -> String {
-        if p.hasSled { return "\(m) m sled pull @ \(Fmt.kg((spec.sledPull * pct / 2.5).rounded() * 2.5))" }
-        return "\(max(8, m / 2)) heavy seated cable rows or bent-over rows (sled pull swap)"
-    }
-    func wb(_ reps: Int) -> String {
-        if p.hasWallBall { return "\(reps) wall balls @ \(Fmt.kg(spec.wallBall))" }
-        return "\(reps) light dumbbell thrusters (wall ball swap)"
-    }
-    func carry(_ m: Int, extra: Double = 0) -> String { "\(m) m farmers carry @ 2 x \(Fmt.kg(spec.farmers + extra))" }
-    func lunge(_ m: Int, extra: Double = 0) -> String { "\(m) m sandbag lunges @ \(Fmt.kg(spec.sandbag + extra))" }
-    func bbj(_ m: Int) -> String { "\(m) m burpee broad jumps" }
+    /// Bar weight for a share of a lift's working max.
+    func w(_ lift: Lift, _ pct: Double) -> String { Fmt.load((maxes[lift] ?? p.max(lift)) * pct, imperial: p.imperial) }
+    /// Kilometres covered in a number of minutes of mostly easy running.
+    private func km(_ minutes: Int) -> Double { Double(minutes) * 60 / ((pace.easyFast + pace.easySlow) / 2) }
 
     // MARK: Shared blocks
 
@@ -152,17 +198,22 @@ struct Builder {
             "4 x 20 s strides, walk back between"
         ])
     }
-    var gymWarmup: WorkoutBlock {
+    private func gymWarmup(_ first: Lift) -> WorkoutBlock {
         WorkoutBlock("Warm-up", format: "10 minutes, build gradually", [
-            "5 min easy on any erg or a light jog",
-            "World's greatest stretch x 5 per side, 10 air squats, 10 scap pull-ups or band pull-aparts",
-            "2 light build-up sets of the first exercise"
+            "5 min easy on a bike, rower or a light jog",
+            "World's greatest stretch x 5 per side, 10 air squats, 10 band pull-aparts",
+            "Build-up sets of \(first.short): empty bar x 8, \(w(first, scheme.pct * 0.5)) x 5, \(w(first, scheme.pct * 0.75)) x 3"
         ])
     }
     var coolDown: WorkoutBlock {
         WorkoutBlock("Cool-down", format: "5-10 minutes", [
             "5 min easy walk or jog until breathing is normal",
             "Stretch calves, hip flexors, quads and lats, 45 s each"
+        ])
+    }
+    private var core: WorkoutBlock {
+        WorkoutBlock("Core", format: "\(deload ? 2 : 3) rounds, minimal rest", [
+            "45 s front plank", "30 s side plank per side", "10 dead bugs per side"
         ])
     }
     private var deloadTag: String { deload ? " (deload)" : "" }
@@ -178,7 +229,88 @@ struct Builder {
                 "20-30 min easy walk",
                 "10 min mobility: hips, ankles, thoracic spine"
               ])],
-              note: note ?? "Fitness is built while you recover from training, not during it. Keep at least one day a week completely free.")
+              note: note ?? "Running and lifting in one week is a lot of total work. The rest days are where both of them turn into fitness, so keep them empty.")
+    }
+
+    // MARK: Lifting
+
+    /// The main-lift line plus how to perform it.
+    private func main(_ lift: Lift) -> [String] {
+        if test == .lift {
+            return [
+                "1 x 3 \(lift.title.lowercased()) @ about \(w(lift, 0.875)), built up to over 4-5 sets",
+                "This is a check, not a max: stop at a triple that moves well, and stop early if the bar slows",
+                "Log the set in Progress and your loads update from it"
+            ]
+        }
+        return [
+            "\(scheme.sets) x \(scheme.reps) \(lift.title.lowercased()) @ \(w(lift, scheme.pct))",
+            "Rest 2-3 min between sets. Every rep should move well, with about two left in the tank."
+        ]
+    }
+
+    private var acc: Int { deload || phase == .taper ? 2 : 3 }
+
+    private func lift(_ title: String, _ mainLifts: [Lift], _ items: [String], _ accessories: [String], minutes: Int, _ why: String) -> Draft {
+        let first = mainLifts[0]
+        let light = deload || phase == .taper
+        let summary = test == .lift
+            ? "Build to a strong set of 3 on " + mainLifts.map { $0.short }.joined(separator: " and ")
+            : mainLifts.map { "\(scheme.sets) x \(scheme.reps) \($0.short) @ \(w($0, scheme.pct))" }.joined(separator: ", ")
+        var blocks = [gymWarmup(first), WorkoutBlock(mainLifts.count > 1 ? "Main lifts" : "Main lift",
+                                                     format: light ? "Fewer sets this week, the bar stays honest" : "Same weight for every set",
+                                                     items)]
+        blocks.append(WorkoutBlock("Accessories", format: "60-90 s rest. Leave two reps in reserve on everything.", accessories))
+        if !light { blocks.append(core) }
+        return Draft(kind: .strength, title: "Lift: " + title + (test == .lift ? " Check" : deloadTag), summary: summary,
+                     minutes: light ? minutes - 15 : minutes, rpe: light ? 5 : 7, blocks: blocks,
+                     note: note(why), lifts: mainLifts)
+    }
+
+    func lower(_ focus: Lift) -> Draft {
+        if focus == .squat {
+            return lift("Squat Day", [.squat], main(.squat), [
+                "\(acc) x 8 Romanian deadlift @ \(w(.deadlift, 0.5))",
+                "\(acc) x 8 rear-foot-elevated split squat per side, dumbbells",
+                "\(acc) x 12 standing calf raise"
+            ], minutes: 60, "Heavy sets of three to six with reps in reserve build strength without the soreness that wrecks the next run. Leg work is deliberately lower than a lifting-only plan because your running already loads your legs.")
+        }
+        return lift("Deadlift Day", [.deadlift], main(.deadlift), [
+            "\(acc) x 6 front squat @ \(w(.squat, 0.55))",
+            "\(acc) x 10 walking lunges per side, dumbbells",
+            "\(acc) x 10 hamstring curl or back extension"
+        ], minutes: 60, "The week's second heavy leg day sits at least two days before the long run, so you start that run on recovered legs. Reset every rep from the floor, no bouncing.")
+    }
+
+    func upper(_ focus: Lift) -> Draft {
+        if focus == .bench {
+            return lift("Bench + Press", [.bench], main(.bench), [
+                "\(acc) x 8 overhead press @ \(w(.press, 0.65))",
+                "\(acc + 1) x \(n(6)) pull-ups or lat pull-downs",
+                "\(acc) x 10 single-arm dumbbell row per side",
+                "\(acc) x 12 face pulls or band pull-aparts"
+            ], minutes: 55, "Running costs your upper body nothing, so this is where you can push. Upper days also make good neighbours for hard runs and long runs.")
+        }
+        return lift("Press + Bench", [.press], main(.press), [
+            "\(acc) x 8 bench press @ \(w(.bench, 0.65))",
+            "\(acc + 1) x \(n(6)) chin-ups or lat pull-downs",
+            "\(acc) x 8 barbell row @ \(w(.bench, 0.6))",
+            "\(acc) x 12 dumbbell curl, then triceps push-down"
+        ], minutes: 55, "Overhead strength with the bench as back-up work. Running does not interfere with upper-body gains, so add weight here whenever the sets feel easy.")
+    }
+
+    func full(_ a: Lift, _ b: Lift) -> Draft {
+        let squatDay = a == .squat
+        return lift(squatDay ? "Full Body A" : "Full Body B", [a, b], main(a) + ["\(scheme.sets) x \(scheme.reps) \(b.title.lowercased()) @ \(w(b, scheme.pct))"],
+                    squatDay ? [
+                        "\(acc) x 8 barbell row @ \(w(.bench, 0.6))",
+                        "\(acc) x 8 Romanian deadlift @ \(w(.deadlift, 0.5))"
+                    ] : [
+                        "\(acc + 1) x \(n(6)) pull-ups or lat pull-downs",
+                        "\(acc) x 10 walking lunges per side, dumbbells"
+                    ],
+                    minutes: 65,
+                    "Two heavy lifts and two accessories: on this many days a week, each lift session has to cover the whole body. One hard session per lift a week is enough to keep getting stronger while you run.")
     }
 
     // MARK: Easy and long runs
@@ -195,80 +327,67 @@ struct Builder {
                         WorkoutBlock("Main set", format: "Zone 2, about 60-70% of max heart rate", main),
                         WorkoutBlock("Cool-down", format: "5 minutes", ["Walk 3 min", "Calf and hip flexor stretch, 45 s each side"])
                      ],
-                     note: note("Around 80% of your running should feel this easy. It builds the aerobic base that lets you recover between stations, and it is the session people most often run too fast."))
+                     note: note("Most of your running should feel this easy. It builds the aerobic base without stealing recovery from the bar, and it is the session people most often run too fast."),
+                     km: km(mins))
     }
 
-    func support() -> Draft {
-        let erg = q(lerp(20, 30), 5)
-        return Draft(kind: .recovery, title: "Engine + Upper Body" + deloadTag,
-                     summary: "\(erg) min easy erg, pulling, grip and core",
-                     minutes: erg + 30, rpe: 4,
-                     blocks: [
-                        WorkoutBlock("Easy engine", format: "Zone 2, nose-breathing effort", [
-                            "\(erg) min alternating 5 min blocks: " + (p.hasSkiErg ? "SkiErg" : "bike") + " / " + (p.hasRower ? "rower" : "bike"),
-                            "Use it as technique practice: long strokes, low stroke rate"
-                        ]),
-                        WorkoutBlock("Upper body and grip", format: "3 rounds, 60 s rest between exercises", [
-                            "Pull-ups or lat pull-downs x \(n(8))",
-                            "Dumbbell push press x \(n(10))",
-                            "Single-arm dumbbell row x \(n(10)) per side",
-                            "Hand-release push-ups x \(n(12))",
-                            "Dead hang, \(q(40, 5)) s"
-                        ]),
-                        WorkoutBlock("Core", format: "3 rounds, minimal rest", [
-                            "Front plank 45 s", "Side plank 30 s per side", "Dead bug x 10 per side"
-                        ])
-                     ],
-                     note: note("A low-stress day that adds aerobic volume without more pounding on your legs, and builds the pulling strength and grip that protect you on the sled pull and farmers carry."))
+    /// Long-run minutes: grows about 8% per full training week from a level-based start to a goal-based cap.
+    private var longMinutes: Int {
+        let start: Double = p.level == .beginner ? 40 : (p.level == .intermediate ? 50 : 60)
+        let caps: [Double]
+        switch p.goal {
+        case .open: caps = [75, 90, 100]
+        case .tenK: caps = [70, 80, 90]
+        case .half: caps = [100, 115, 130]
+        case .marathon: caps = [150, 170, 180]
+        }
+        let cap = caps[p.level == .beginner ? 0 : (p.level == .intermediate ? 1 : 2)]
+        let built = min(cap, start * pow(1.08, Double(loadWeeks)))
+        let cut = deload ? 0.7 : (phase == .taper ? 0.6 : 1)
+        return Int((built * cut / 5).rounded() * 5)
     }
 
     func long() -> Draft {
-        if !deload {
-            if phase == .specific {
-                if weeksToRace == 3 { return simulation(.full) }
-                if weeksToRace == 5 { return simulation(p.level == .advanced ? .full : .halfFront) }
-                if weeksToRace == 2 { return simulation(.halfBack) }
-            }
-            if phase == .build && inPhase % 3 == 2 { return simulation(inPhase % 2 == 0 ? .halfFront : .halfBack) }
-            if phase == .taper { return taperLong() }
-        }
-        let peak: Double = p.level == .beginner ? 70 : (p.level == .intermediate ? 85 : 95)
-        let start: Double = p.level == .beginner ? 40 : (p.level == .intermediate ? 50 : 60)
-        var mins = Int(((start + (peak - start) * ramp) * (deload ? 0.7 : 1) / 5).rounded() * 5)
-        if phase == .specific { mins = Int((Double(mins) * 0.85 / 5).rounded() * 5) }
+        if test == .run { return timeTrial() }
+        let mins = longMinutes
         var main = ["\(mins) min at \(pace.easyText)"]
         var title = "Long Easy Run"
         var summary = "\(mins) min zone 2"
         if !deload && phase == .build && inPhase % 2 == 1 {
-            main = ["\(mins - 15) min at \(pace.easyText)", "Final 15 min steady, building toward \(pace.thresholdText)"]
+            main = ["\(mins - 15) min at \(pace.easyText)", "15 min steady to finish, building toward \(pace.thresholdText)"]
             title = "Long Run, Fast Finish"; summary = "\(mins) min, last 15 steady"
-        } else if !deload && phase == .specific {
-            main = ["\(mins - 20) min at \(pace.easyText)", "Then 4 x 1 km at race pace \(pace.raceText), 60 s walk between"]
-            title = "Long Run + Race Pace"; summary = "\(mins) min with 4 x 1 km at race pace"
-        } else if !deload && phase == .base && inPhase % 3 == 2 {
-            main.append("Straight after: 3 rounds of \(wb(n(15))) + \(bbj(q(10, 5))), easy pace")
-            title = "Long Run + Station Finish"; summary = "\(mins) min zone 2, then light stations"
+        } else if !deload && phase == .specific && inPhase % 2 == 0 {
+            let fast = p.goal == .tenK ? 15 : (p.goal == .half ? 20 : 30)
+            main = ["\(mins - fast) min at \(pace.easyText)", "\(fast) min to finish at \(p.goal.name) pace, \(pace.goalText(p.goal))"]
+            title = "Long Run + Goal Pace"; summary = "\(mins) min, last \(fast) at \(p.goal.name) pace"
+        } else if phase == .taper {
+            main.append("4 x 20 s strides to finish")
+            title = "Taper Long Run"; summary = "\(mins) min easy with strides"
         }
-        main.append("Carry water past 60 min. Practise the gel or drink you plan to use on race day.")
+        if mins >= 70 { main.append("Carry water, and take carbs every 30-40 min past the first hour") }
+        if loadWeeks == 0 { main.append("First week: if this is more than about 10% longer than your longest run of the last month, shorten it to that") }
         return Draft(kind: .longRun, title: title + deloadTag, summary: summary, minutes: mins + 10, rpe: 4,
                      blocks: [
                         WorkoutBlock("Main set", format: "Start slower than you think. Flat or rolling route.", main),
                         coolDown
                      ],
-                     note: note("The long run builds durability for 8 km of running broken up over more than an hour. Time on feet matters more than pace."))
+                     note: note("This is the \"run far\" half of the week. It grows by no more than about a tenth at a time, because a single run much longer than anything in the last month is what gets runners hurt. Your last heavy leg day was at least two days ago on purpose."),
+                     km: km(mins))
     }
 
-    private func taperLong() -> Draft {
-        Draft(kind: .easyRun, title: "Taper Run + Strides", summary: "40 min easy with race-pace pickups", minutes: 45, rpe: 4,
+    private func timeTrial() -> Draft {
+        Draft(kind: .test, title: "5K Time Trial", summary: "5 km as fast as you can pace it", minutes: 50, rpe: 9,
               blocks: [
-                WorkoutBlock("Main set", format: "Relaxed. You should finish fresher than you started.", [
-                    "30 min at \(pace.easyText)",
-                    "4 x 2 min at race pace \(pace.raceText), 2 min easy jog between",
-                    "4 x 20 s strides"
+                runWarmup,
+                WorkoutBlock("Time trial", format: "Track, treadmill or a flat measured route", [
+                    "5 km best effort. Start at \(pace.intervalText), your current 5K pace",
+                    "Hold that to 3 km, then speed up only if you can",
+                    "Log the time in Progress and every pace in the plan updates"
                 ]),
                 coolDown
               ],
-              note: "Volume is down about 40% this week but the legs still touch race pace. Resist the urge to test yourself.")
+              note: "Each block ends with a test so the plan keeps up with you: a 5K one block, the lifts the next. The lighter week before it means you arrive fresh.",
+              km: 8)
     }
 
     // MARK: Quality running
@@ -290,13 +409,13 @@ struct Builder {
                 return run("Cruise Intervals", "\(reps) x 8 min at threshold", 7, [
                     "\(reps) x 8 min at \(pace.thresholdText)", "2 min easy jog between",
                     "Comfortably hard: you could say a short sentence, not hold a conversation"
-                ], "Threshold running is the single best predictor of your run splits. This is the pace your body learns to clear lactate at.", kind: .tempo)
+                ], "Threshold pace is the fastest you can run while still clearing the fatigue you produce. Raising it lifts every distance from 5K to the marathon.", kind: .tempo)
             case 2:
                 let reps = n(5)
                 return run("800 m Repeats", "\(reps) x 800 m at 5K pace", 8, [
                     "\(reps) x 800 m at \(pace.intervalText), about \(pace.rep(800, at: pace.interval)) per rep",
                     "2 min easy jog between"
-                ], "Longer repeats at 5K pace raise your aerobic ceiling and set up the 1 km work in the next phase.")
+                ], "Longer repeats at 5K pace raise your aerobic ceiling and set up the 1 km work in the next block.")
             default:
                 let mins = q(20, 5)
                 return run("Steady Tempo", "\(mins) min continuous threshold", 7, [
@@ -307,11 +426,11 @@ struct Builder {
         case .build:
             switch v % 4 {
             case 0:
-                let reps = n(5 + Double(min(inPhase, 4)) * 0.5)
+                let reps = n(5 + Double(min(inPhase / 4, 2)))
                 return run("1 km Repeats", "\(reps) x 1 km at 5K pace, 90 s rest", 8, [
                     "\(reps) x 1 km at \(pace.intervalText)", "90 s walk or jog between",
-                    "This is faster than race pace on purpose"
-                ], "HYROX is eight 1 km runs. Running them faster than race pace in training makes race pace feel controlled.")
+                    "Every rep within 5 s of each other"
+                ], "The classic 5K session. It is the week's one hard run, placed so that it never follows a heavy leg day.")
             case 1:
                 let reps = n(3)
                 return run("2 km Threshold Reps", "\(reps) x 2 km at threshold", 7, [
@@ -319,287 +438,72 @@ struct Builder {
                     "2 min easy jog between"
                 ], "Longer threshold reps extend how long you can sit just under the red line.", kind: .tempo)
             case 2:
-                return run("Threshold Pyramid", "400-800-1000-800-400 m", 8, [
+                return run("Pyramid", "400-800-1000-800-400 m", 8, [
                     "Pyramid of 400 m, 800 m, 1000 m, 800 m, 400 m at \(pace.intervalText)",
                     "90 s easy jog after each",
                     p.level == .advanced ? "Advanced: repeat the 1000 m and 800 m once more" : "Keep every rep at the same pace"
-                ], "Changing distance keeps you honest about pace control, which is the skill that matters between stations.")
+                ], "Changing distance keeps you honest about pace control, the skill that makes race pace feel automatic.")
             default:
-                let reps = n(6)
-                return run("Compromised 800s", "\(reps) x 800 m, each followed by \(n(15)) wall balls", 8, [
-                    "\(reps) rounds: 800 m at \(pace.raceText), then straight into \(wb(n(15)))",
-                    "90 s rest after the wall balls",
-                    "Note how the first 200 m of each run feels and settle quickly"
-                ], "Your first taste of running at race pace on legs that have just worked. The aim is finding rhythm fast.", kind: .compromised)
+                let reps = n(8)
+                return run("Hill Repeats", "\(reps) x 60 s uphill, jog down", 8, [
+                    "\(reps) x 60 s hard up a steady hill, about 5K effort",
+                    "Jog or walk back down as the recovery",
+                    "No hill: treadmill at 5-6% and \(pace.thresholdText)"
+                ], "Hills are strength work for runners: high force, low impact, and they carry over to the squat and deadlift patterns you are already training.")
             }
         case .specific:
-            switch v % 3 {
-            case 0:
-                let reps = min(8, n(6 + Double(inPhase)))
-                return run("Race-Pace Kilometres", "\(reps) x 1 km at race pace, 60 s walk", 7, [
-                    "\(reps) x 1 km at \(pace.raceText), about \(pace.rep(1000, at: pace.race)) per rep",
-                    "60 s walk between, the length of a quick Roxzone transition",
-                    "Every rep within 5 s of each other"
-                ], "This is the race's running, rehearsed. Memorise what this pace feels like so you can find it without a watch.")
-            case 1:
+            switch (p.goal, v % 3) {
+            case (_, 1):
                 let reps = n(3)
                 return run("2 km Threshold Reps", "\(reps) x 2 km at threshold", 7, [
                     "\(reps) x 2 km at \(pace.thresholdText)", "90 s easy jog between"
-                ], "Keeps your threshold topped up while most of the week turns race specific.", kind: .tempo)
+                ], "Keeps your threshold topped up while the rest of the week turns race specific.", kind: .tempo)
+            case (.marathon, 0):
+                let reps = n(3)
+                return run("Marathon-Pace Blocks", "\(reps) x 15 min at marathon pace", 6, [
+                    "\(reps) x 15 min at \(pace.goalText(.marathon))", "3 min easy jog between",
+                    "Practise taking a gel and a drink at this pace"
+                ], "Marathon pace should feel almost too easy today. The goal is to memorise it, and to rehearse fuelling while you run it.", kind: .tempo, minutes: 70)
+            case (.marathon, _):
+                let mins = q(40, 5)
+                return run("Marathon-Pace Steady", "\(mins) min continuous at marathon pace", 6, [
+                    "\(mins) min continuous at \(pace.goalText(.marathon))", "Even effort, relaxed shoulders, quick feet"
+                ], "A long unbroken stretch at goal pace, the closest rehearsal to race day that still leaves you fresh for the weekend.", kind: .tempo, minutes: 65)
+            case (.half, 0):
+                let reps = n(3)
+                return run("Half-Marathon Reps", "\(reps) x 3 km at half-marathon pace", 7, [
+                    "\(reps) x 3 km at \(pace.goalText(.half))", "2 min easy jog between"
+                ], "Goal pace in chunks long enough to settle into. Finish knowing you could have done one more.", kind: .tempo, minutes: 65)
+            case (.half, _):
+                let mins = q(30, 5)
+                return run("Half-Marathon Tempo", "\(mins) min continuous at half-marathon pace", 7, [
+                    "\(mins) min continuous at \(pace.goalText(.half))", "The first 10 minutes should feel easy; hold back"
+                ], "Race pace without a break. This is the session that tells you whether the goal is right.", kind: .tempo, minutes: 60)
+            case (_, 0):
+                let reps = n(6)
+                return run("10K-Pace Kilometres", "\(reps) x 1 km at 10K pace, 60 s jog", 7, [
+                    "\(reps) x 1 km at \(pace.goalText(.tenK))", "60 s easy jog between",
+                    "Every rep within 3 s of each other"
+                ], "Short recoveries at goal pace teach your body the rhythm of the race.")
             default:
-                let reps = n(4)
-                return run("Fast Then Race Pace", "\(reps) x (400 m fast + 1 km race pace)", 8, [
-                    "\(reps) rounds: 400 m at \(pace.speedText), 30 s walk, then 1 km at \(pace.raceText)",
-                    "2 min rest between rounds"
-                ], "The fast 400 stands in for a station: it spikes your heart rate, then you practise settling into race pace anyway.")
+                let reps = n(3)
+                return run("10K-Pace 2 km Reps", "\(reps) x 2 km at 10K pace", 8, [
+                    "\(reps) x 2 km at \(pace.goalText(.tenK))", "2 min easy jog between"
+                ], "Longer reps at goal pace. If the last one is on target, so is the race.")
             }
         default:
-            return run("Race-Pace Sharpener", "4 x 1 km at race pace", 6, [
-                "4 x 1 km at \(pace.raceText)", "90 s walk between", "Stop there even if you feel great"
+            return run("Goal-Pace Sharpener", "4 x 1 km at \(p.goal.name) pace", 6, [
+                "4 x 1 km at \(pace.goalText(p.goal))", "90 s walk between", "Stop there even if you feel great"
             ], "Enough to keep the pace familiar. Fitness is already banked; this week you are just keeping the engine warm.")
         }
     }
 
-    private func run(_ title: String, _ summary: String, _ rpe: Int, _ main: [String], _ why: String, kind: SessionKind = .intervals) -> Draft {
-        Draft(kind: kind, title: title + deloadTag, summary: summary, minutes: deload ? 40 : 50, rpe: deload ? rpe - 1 : rpe,
-              blocks: [runWarmup, WorkoutBlock("Main set", format: "Track, treadmill or a flat measured loop", main), coolDown],
-              note: note(why))
-    }
-
-    // MARK: Strength
-
-    func strength() -> Draft {
-        let a = week % 2 == 0
-        let sets = deload ? 2 : (phase == .taper ? 2 : 4)
-        var lifts: [String]
-        var sled: [String]
-        var title: String
-        var why: String
-        switch phase {
-        case .base:
-            title = a ? "Strength: Squat Focus" : "Strength: Deadlift Focus"
-            lifts = a ? [
-                "Back squat \(sets) x 5, leave 2 reps in reserve, 2-3 min rest",
-                "Romanian deadlift 3 x 8",
-                "Rear-foot-elevated split squat 3 x 8 per side",
-                "Pull-ups or lat pull-downs 3 x \(n(8))"
-            ] : [
-                "Trap-bar or conventional deadlift \(sets) x 5, leave 2 reps in reserve, 2-3 min rest",
-                "Goblet or front squat 3 x 8",
-                "Walking lunges 3 x 10 per side, dumbbells",
-                "Dumbbell push press 3 x 8"
-            ]
-            sled = [push(q(20, 5), 0.75) + " x 4, 90 s rest", pull(q(20, 5), 0.75) + " x 4, 90 s rest", "Technique first: low hips, short steps, sled never stops mid-lane"]
-            why = "Base phase strength is heavy and unhurried, with long rests. Stronger legs make race weights a smaller fraction of your maximum, so every station costs less."
-        case .build:
-            title = a ? "Strength: Heavy Sleds" : "Strength: Power + Carries"
-            lifts = a ? [
-                "Front squat \(sets) x 4, heavy, 2-3 min rest",
-                "Romanian deadlift 3 x 6",
-                "Sandbag or dumbbell walking lunges 3 x 20 m, heavier than race bag",
-                "Single-arm dumbbell row 3 x 10 per side"
-            ] : [
-                "Trap-bar deadlift \(sets) x 4, fast up, 2-3 min rest",
-                "Box step-ups 3 x 8 per side, loaded",
-                "Kettlebell swings 3 x 15",
-                "Push press 3 x 6"
-            ]
-            sled = a
-                ? [push(q(20, 5), 1.2) + " x 4, 2 min rest", pull(q(20, 5), 1.15) + " x 4, 2 min rest", "Heavier than race weight, to cover for slow race carpet"]
-                : [carry(q(40, 10), extra: 8) + " x 4, 90 s rest", push(q(25, 5), 1.0) + " x 3, 90 s rest", "Dead hang 3 x \(q(40, 5)) s"]
-            why = "Build phase keeps the lifts heavy but adds overload on the sleds and carries. Gym turf is usually faster than race carpet, so training above race weight closes the gap."
-        case .specific:
-            title = "Strength Endurance: Race Weights"
-            lifts = [
-                (a ? "Back squat" : "Trap-bar deadlift") + " 3 x 5, moderate, crisp reps",
-                lunge(q(30, 5)) + " x 3, 90 s rest",
-                wb(n(25)) + " x 3, 60 s rest",
-                "Hand-release push-ups 3 x \(n(12))"
-            ]
-            sled = [push(q(25, 5)) + " x 4, 90 s rest", pull(q(25, 5)) + " x 4, 90 s rest", carry(q(100, 25)) + " x 2, unbroken"]
-            why = "Lifting volume drops so station quality can rise. Everything is now at race weight with short rests, the way you will meet it on the day."
-        default:
-            title = "Strength: Taper Tune-up"
-            lifts = ["Back squat 2 x 5 at about 70% of recent working weight", "Romanian deadlift 2 x 6, light", "Pull-ups or pull-downs 2 x 6"]
-            sled = [push(25) + " x 2, full rest", pull(25) + " x 2, full rest", wb(15) + " x 2"]
-            why = "Just enough load to keep your nervous system sharp. No grinding reps, nothing to failure."
-        }
-        return Draft(kind: .strength, title: title + deloadTag, summary: lifts.first.map { String($0.prefix(while: { $0 != "," })) + ", then sleds" } ?? "",
-                     minutes: deload || phase == .taper ? 45 : 65, rpe: deload || phase == .taper ? 5 : 7,
-                     blocks: [
-                        gymWarmup,
-                        WorkoutBlock("Lifts", format: deload ? "Drop the load 10-15% and stop well short of failure" : "Rest fully between heavy sets", lifts),
-                        WorkoutBlock(phase == .build && !a ? "Carries and sled" : "Sled work", format: "Quality over speed", sled),
-                        WorkoutBlock("Core", format: "3 rounds", ["Front plank 45 s", "Pallof press or dead bug x 10 per side", "Back extension x 12"]),
-                        coolDown
-                     ],
-                     note: note(why))
-    }
-
-    // MARK: Hybrid slot: stations and compromised running
-
-    func hybrid() -> Draft {
-        if phase == .taper { return taperStations() }
-        let threeDay = p.daysPerWeek <= 3
-        switch phase {
-        case .base:
-            if threeDay && week % 2 == 0 { return condensedStrength() }
-            return stations(inPhase)
-        case .build:
-            if threeDay && week % 3 == 0 { return condensedStrength() }
-            return inPhase % 2 == 0 ? compromised(inPhase / 2) : stations(inPhase + 1)
-        default:
-            return inPhase % 3 == 2 ? stations(inPhase) : compromised(inPhase)
-        }
-    }
-
-    private func condensedStrength() -> Draft {
-        let s = strength()
-        return Draft(kind: .strength, title: s.title, summary: s.summary, minutes: s.minutes, rpe: s.rpe, blocks: s.blocks,
-                     note: (s.note ?? "") + " On three days a week this slot alternates between strength and station work.")
-    }
-
-    func stations(_ variant: Int) -> Draft {
-        let v = deload ? 0 : variant % 6
-        let heavy = phase != .base
-        func make(_ title: String, _ summary: String, _ mins: Int, _ rpe: Int, _ format: String, _ items: [String], _ why: String, finisher: WorkoutBlock? = nil) -> Draft {
-            var blocks = [gymWarmup, WorkoutBlock("Main set", format: format, items)]
-            if let f = finisher { blocks.append(f) }
-            blocks.append(coolDown)
-            return Draft(kind: .stations, title: title + deloadTag, summary: summary, minutes: deload ? mins - 10 : mins, rpe: deload ? rpe - 1 : rpe, blocks: blocks, note: note(why))
-        }
-        switch v {
-        case 0:
-            let rounds = n(6)
-            return make("Station EMOM", "\(rounds * 4) min rotating EMOM: erg, wall balls, burpees", 50, 6,
-                        "Every minute on the minute for \(rounds * 4) min, rotating through 4 stations",
-                        ["Minute 1: " + ski(150), "Minute 2: " + wb(15), "Minute 3: 6 burpee broad jumps", "Minute 4: rest",
-                         "Each working minute should leave 15-20 s of rest. If not, trim the reps."],
-                        "EMOMs teach you each station at a controlled dose, with enough rest to keep your technique clean.")
-        case 1:
-            let rounds = n(4)
-            return make("Sled + Carry Rounds", "\(rounds) rounds: push, pull, carry", 50, 7,
-                        "\(rounds) rounds, 90 s rest between rounds",
-                        [push(25, heavy ? 1 : 0.8), pull(25, heavy ? 1 : 0.8), carry(100), "Walk briskly between stations as if you were in the Roxzone"],
-                        "The sleds are where races are lost by people who have never felt race weight. Repetition here pays off more than anywhere else.")
-        case 2:
-            let reps = p.level == .beginner ? 10 : (p.level == .intermediate ? 12 : 15)
-            return make("Wall Ball Builder", "10 min wall ball EMOM, then row and lunge rounds", 50, 6,
-                        "Part A: 10 min EMOM. Part B: 3 rounds, 60 s rest.",
-                        ["A. Every minute for 10 min: " + wb(reps), "B. 3 rounds: " + row(500) + " + " + lunge(q(20, 5)),
-                         "Full depth, hit the target, every single rep"],
-                        "100 wall balls come last, when you are most tired. Building volume in small unbroken sets is how you avoid long breaks on race day.")
-        case 3:
-            let wbReps = phase == .base ? n(50) : (phase == .build ? n(75) : 100)
-            return make("Back-Half Chipper", "Row, carry, lunges, wall balls in race order", 50, 7,
-                        "One time through for time, steady effort, record your total",
-                        [row(1000), carry(200), lunge(phase == .base ? 50 : 100), wb(wbReps), "Plan your wall ball sets before you start and stick to them"],
-                        "The back half of the race in order, without the runs. Compare your total time each time this comes round.")
-        case 4:
-            let reps = n(6)
-            return make("Erg Intervals + Burpees", "\(reps) x 500 m erg at race effort, then burpee broad jumps", 50, 7,
-                        "Alternate SkiErg and rower, 90 s rest between",
-                        ["\(reps) x 500 m, alternating " + ski(500) + " and " + row(500), "Target: your planned race split, no faster",
-                         "Then 4 x " + bbj(20) + ", 60 s rest, same step-down, step-up rhythm every rep"],
-                        "Holding an exact split on the ergs is a pacing skill. Most people go 5-10 seconds too fast in the first 300 m and pay for it.")
-        default:
-            let mins = q(20, 5)
-            return make("Station AMRAP", "\(mins) min AMRAP: run, wall balls, ski, lunges", 50, 7,
-                        "As many rounds as possible in \(mins) min at a sustainable effort",
-                        ["200 m run", wb(10), ski(150), lunge(10), "Count rounds and try to beat it next time"],
-                        "Continuous mixed work at a steady effort, close to how the middle of the race feels.")
-        }
-    }
-
-    func compromised(_ variant: Int) -> Draft {
-        let v = deload ? 0 : variant % 5
-        func make(_ title: String, _ summary: String, _ format: String, _ items: [String], _ why: String) -> Draft {
-            Draft(kind: .compromised, title: title + deloadTag, summary: summary, minutes: deload ? 45 : 60, rpe: deload ? 6 : 8,
-                  blocks: [runWarmup, WorkoutBlock("Main set", format: format, items), coolDown], note: note(why))
-        }
-        switch v {
-        case 0:
-            let r = n(4)
-            return make("Sled Sandwich", "\(r) rounds: 800 m run, sled push, sled pull",
-                        "\(r) rounds, 2 min rest between rounds",
-                        ["800 m at \(pace.raceText)", push(25), pull(25), "Start each run at an easy shuffle for 100 m, then build to pace"],
-                        "Running straight off the sleds is the hardest transition in the race. Your legs come back after about 300 m; learn to trust that.")
-        case 1:
-            let r = n(5)
-            return make("Wall Balls Into Runs", "\(r) rounds: \(n(20)) wall balls, 400 m run",
-                        "\(r) rounds, 60 s rest between rounds",
-                        [wb(n(20)), "400 m at \(pace.raceText) or slightly quicker", "Go straight from the last throw into the run, no pause"],
-                        "Trains your breathing to settle while your quads are loaded, and makes the wall balls feel routine.")
-        case 2:
-            let r = n(4)
-            return make("Lunge, Throw, Run", "\(r) rounds: 1 km, lunges, wall balls",
-                        "\(r) rounds, 2 min rest between rounds",
-                        ["1 km at \(pace.raceText)", lunge(q(25, 5)), wb(n(20)), "Keep the lunges continuous even if slow"],
-                        "The last two stations with a race-pace kilometre in front. This is the part of the race where places change.")
-        case 3:
-            let r = n(4)
-            return make("Erg Bricks", "\(r) rounds: ski, 1 km run, row",
-                        "\(r) rounds, 90 s rest between rounds",
-                        [ski(500), "1 km at \(pace.raceText)", row(500), "Ergs at planned race split, not faster"],
-                        "Practises getting off an erg and finding run pace immediately, and treating the row as controlled recovery.")
-        default:
-            let r = n(6)
-            return make("Roxzone Practice", "\(r) rounds: 600 m run with alternating burpees and carry",
-                        "\(r) rounds, no rest: jog the transitions",
-                        ["600 m at \(pace.raceText)", "Odd rounds: " + bbj(20), "Even rounds: " + carry(100), "Time your transitions; walk fast, never stand still"],
-                        "No planned rest, just like the race. Smooth transitions are worth minutes and cost no fitness.")
-        }
-    }
-
-    private func taperStations() -> Draft {
-        Draft(kind: .stations, title: "Station Rehearsal", summary: "One short touch on every station at race weight", minutes: 40, rpe: 5,
-              blocks: [
-                gymWarmup,
-                WorkoutBlock("Main set", format: "One time through, walking between stations. Smooth, not fast.", [
-                    ski(300), push(25), pull(25), bbj(20), row(300), carry(100), lunge(25), wb(25),
-                    "Rehearse your race cues at every station"
-                ]),
-                coolDown
-              ],
-              note: "A dress rehearsal for technique and confidence. If anything feels hard today, it is the taper talking; that passes by race day.")
-    }
-
-    // MARK: Simulations
-
-    enum Sim { case halfFront, halfBack, full }
-
-    func simulation(_ sim: Sim) -> Draft {
-        let runLine = "1 km RUN at \(pace.raceText)"
-        let front = [ski(1000), push(50), pull(50), bbj(80)]
-        let back = [row(1000), carry(200), lunge(100), wb(100)]
-        let stationsList: [String]
-        let title: String
-        let mins: Int
-        let why: String
-        switch sim {
-        case .halfFront:
-            stationsList = front; title = "Half Simulation: Stations 1-4"; mins = 60
-            why = "The first half of the race at full distance and race weight. The lesson is restraint: finish knowing you could have carried on."
-        case .halfBack:
-            stationsList = back; title = "Half Simulation: Stations 5-8"; mins = 60
-            why = "The back half at full distance. Use it to settle your wall ball set plan and your pacing on the lunges."
-        case .full:
-            stationsList = front + back; title = "Full Race Simulation"; mins = 110
-            why = "The complete race, once, about three weeks out. Treat it as a test of pacing, fuelling and kit, not a maximum effort. Take the next day off and expect to need most of a week to absorb it."
-        }
-        var items: [String] = []
-        for s in stationsList {
-            items.append(runLine)
-            items.append(s)
-        }
-        items.append("Log every split in the session notes. They become your race plan.")
-        return Draft(kind: .simulation, title: title, summary: "\(stationsList.count) x (1 km run + station) at race weight", minutes: mins, rpe: sim == .full ? 9 : 8,
-                     blocks: [
-                        runWarmup,
-                        WorkoutBlock("Simulation", format: "Continuous, race order, race weights. Set the stations up before you start.", items),
-                        WorkoutBlock("Cool-down", format: "10 minutes", ["Walk 5-10 min", "Eat and drink within the hour", "Write down what you would change"])
-                     ],
-                     note: why)
+    private func run(_ title: String, _ summary: String, _ rpe: Int, _ main: [String], _ why: String,
+                     kind: SessionKind = .intervals, minutes: Int = 50) -> Draft {
+        let mins = deload ? minutes - 10 : minutes
+        return Draft(kind: kind, title: title + deloadTag, summary: summary, minutes: mins, rpe: deload ? rpe - 1 : rpe,
+                     blocks: [runWarmup, WorkoutBlock("Main set", format: "Track, treadmill or a flat measured loop", main), coolDown],
+                     note: note(why), km: km(mins - 5) * 1.1)
     }
 
     // MARK: Race week
@@ -611,77 +515,79 @@ struct Builder {
             return Draft(kind: .rest, title: "Day Before: Rest + Prep", summary: "No training. Pack, eat, sleep.", minutes: 0, rpe: 0,
                          blocks: [
                             WorkoutBlock("Checklist", format: nil, [
-                                "Pack: race shoes you have trained in, kit, ID and ticket, gels, water",
-                                "Check your wave start time and travel plan; arrive about 90 min early",
+                                "Pack: race shoes you have trained in, kit, bib, gels, water",
+                                "Check your start time and travel plan; arrive about an hour early",
                                 "Carb-focused meals today, familiar food only, low fibre in the evening",
-                                "Read your pacing card in the Race tab once more",
+                                "Read your pace plan in the Goal tab once more",
                                 "Optional: 15 min walk and 5 min light mobility"
                             ])
                          ],
                          note: "Nothing you do today adds fitness. Feet up, lights out early.")
         case 2:
-            return Draft(kind: .recovery, title: "Primer", summary: "20 min shakeout with a few race-pace pickups", minutes: 25, rpe: 3,
+            return Draft(kind: .recovery, title: "Shakeout", summary: "20 min easy with a few goal-pace pickups", minutes: 25, rpe: 3,
                          blocks: [WorkoutBlock("Main set", format: "Short and snappy", [
-                            "12 min easy jog at \(pace.easyText)",
-                            "3 x 60 s at race pace \(pace.raceText), 90 s walk between",
-                            wb(10) + ", " + ski(200) + ", easy",
+                            "15 min easy jog at \(pace.easyText)",
+                            "3 x 60 s at \(p.goal.name) pace, \(pace.goalText(p.goal)), 90 s walk between",
                             "5 min mobility"
                          ])],
-                         note: "A short primer keeps your legs feeling springy. Finish wanting more.")
-        case 3:
-            return Draft(kind: .easyRun, title: "Easy Run + Strides", summary: "25 min easy, 4 strides", minutes: 30, rpe: 3,
-                         blocks: [WorkoutBlock("Main set", format: "Zone 2", ["25 min at \(pace.easyText)", "4 x 20 s strides, full recovery"])],
-                         note: "Keep the routine, drop the load. Sleep is this week's most important session.")
-        case 5:
-            return Draft(kind: .intervals, title: "Last Sharpener", summary: "3 x 1 km at race pace with light stations", minutes: 40, rpe: 6,
+                         note: "A short shakeout keeps your legs feeling springy. Finish wanting more.", km: 3.5)
+        case 4:
+            return Draft(kind: .intervals, title: "Last Sharpener", summary: "3 x 1 km at \(p.goal.name) pace", minutes: 40, rpe: 6,
                          blocks: [
                             runWarmup,
-                            WorkoutBlock("Main set", format: "3 rounds, 2 min rest. Controlled, not hard.", [
-                                "1 km at \(pace.raceText)", "Round 1: " + push(25), "Round 2: " + bbj(20), "Round 3: " + wb(25)
+                            WorkoutBlock("Main set", format: "Controlled, not hard", [
+                                "3 x 1 km at \(pace.goalText(p.goal))", "2 min walk between"
                             ]),
                             coolDown
                          ],
-                         note: "The last session with any bite, at least five days out so it is fully absorbed by the start line.")
+                         note: "The last session with any bite, four days out so it is fully absorbed by the start line.", km: 6)
+        case 5:
+            return Draft(kind: .strength, title: "Lift: Last Touch", summary: "2 x 3 squat and bench, light and fast", minutes: 30, rpe: 4,
+                         blocks: [
+                            gymWarmup(.squat),
+                            WorkoutBlock("Main lifts", format: "Fast, crisp reps. Nothing should feel heavy.", [
+                                "2 x 3 back squat @ \(w(.squat, 0.7))",
+                                "2 x 3 bench press @ \(w(.bench, 0.7))",
+                                "2 x 5 pull-ups or lat pull-downs"
+                            ])
+                         ],
+                         note: "A few fast reps keep strength switched on through race week without leaving anything in your legs.")
+        case 6:
+            return Draft(kind: .easyRun, title: "Easy Run + Strides", summary: "30 min easy, 4 strides", minutes: 35, rpe: 3,
+                         blocks: [WorkoutBlock("Main set", format: "Zone 2", ["30 min at \(pace.easyText)", "4 x 20 s strides, full recovery"])],
+                         note: "Keep the routine, drop the load. Sleep is this week's most important session.", km: km(30))
         default:
             return rest("Race week. Rest days are part of the plan: stay off your feet, hydrate and keep meals regular.")
         }
     }
 
     func raceDay() -> Draft {
-        let s = spec
-        return Draft(kind: .race, title: "RACE DAY", summary: "8 x 1 km + 8 stations. Run your plan.", minutes: 90, rpe: 10,
+        let goal = p.goal
+        let target = Fmt.clock(pace.predict(km: goal.km))
+        var runPlan = [
+            "Target pace: \(pace.goalText(goal))",
+            "First 2 km: 5-10 s per km slower than target. Everyone else will sprint. Let them go.",
+            "Middle: settle on target pace and stay relaxed",
+            "Final quarter: this is where even pacing passes people. Speed up only if you can hold it to the line."
+        ]
+        if goal != .tenK { runPlan.append("Fuel: carbs every 30-40 min from the first half hour, and drink at every aid station") }
+        return Draft(kind: .race, title: "RACE DAY", summary: "\(goal.title), target about \(target)", minutes: pace.predict(km: goal.km) / 60 + 30, rpe: 10,
                      blocks: [
-                        WorkoutBlock("Before", format: "Arrive about 90 min before your wave", [
-                            "Full familiar meal 2-3 h before the start; banana or gel about 1 h out",
-                            "Walk the venue: find the Roxzone entry and exit and the station order",
-                            "Warm-up, starting 30-40 min out: 8 min easy jog, mobility, 4 strides, 2 min on an erg, 10 wall balls",
+                        WorkoutBlock("Before", format: "Arrive about an hour before the start", [
+                            "Full familiar meal 2-3 h before the start; banana or gel about 30 min out",
+                            "Warm-up, starting 25 min out: 8 min easy jog, leg swings, 4 strides",
                             "Keep the gap between warm-up and start short"
                         ]),
-                        WorkoutBlock("Run plan", format: "Target \(pace.raceText)", [
-                            "Run 1: 10-15 s per km slower than target. Everyone else will sprint. Let them go.",
-                            "Runs 2-4: settle on target pace. The first 200 m after each sled feels awful and passes.",
-                            "Runs 5-7: hold pace. This is where even pacing overtakes people.",
-                            "Run 8: empty the tank, you only need legs for the wall balls",
-                            "Count your laps out loud on every run"
-                        ]),
-                        WorkoutBlock("Station plan", format: "Race weights for your division", [
-                            "SkiErg 1000 m: steady, about 5 s per 500 m slower than fresh",
-                            "Sled push 50 m @ \(Fmt.kg(s.sledPush)): low, short steps, rest only at lane ends",
-                            "Sled pull 50 m @ \(Fmt.kg(s.sledPull)): legs and bodyweight, stay in the box",
-                            "Burpee broad jumps 80 m: step down, step up, same jump every rep",
-                            "Row 1000 m: long strokes, relax the grip, recover here",
-                            "Farmers carry 200 m @ 2 x \(Fmt.kg(s.farmers)): tall and fast, unbroken",
-                            "Sandbag lunges 100 m @ \(Fmt.kg(s.sandbag)): continuous, knee down every step",
-                            "Wall balls 100 @ \(Fmt.kg(s.wallBall)): planned sets, break before you fail"
-                        ]),
+                        WorkoutBlock("Pace plan", format: "Target finish about \(target)", runPlan),
                         WorkoutBlock("After", format: nil, ["Keep walking for 10 min", "Carbs and protein within the hour", "Log your time in Progress"])
                      ],
-                     note: "You have done the work. Start slower than feels right, stay calm in the Roxzone, and race the second half.")
+                     note: "You have done the work, in the gym and on the road. Start slower than feels right and race the second half.",
+                     km: goal.km)
     }
 
     func postRace() -> Draft {
         Draft(kind: .recovery, title: "Recovery Day", summary: "Easy walk and mobility", minutes: 30, rpe: 1,
               blocks: [WorkoutBlock("Optional", format: nil, ["20-30 min easy walk", "10 min gentle mobility", "Write down what went well and what you would change"])],
-              note: "Well raced. Take a full easy week before you think about training again.")
+              note: "Well raced. Take an easy week, then pick your next goal in Settings.")
     }
 }

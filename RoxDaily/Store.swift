@@ -15,17 +15,19 @@ final class Store: ObservableObject {
     @Published private(set) var reminderStatus = ""
 
     private let defaults = UserDefaults.standard
+    /// A new key, so a profile saved by the HYROX version sends the athlete back through setup.
+    private static let profileKey = "athlete"
     private var index: [String: Workout] = [:]
 
     init() {
         let d = UserDefaults.standard
         // UI tests start from a clean install.
         if ProcessInfo.processInfo.arguments.contains("-uitest-reset") {
-            for key in ["profile", "logs", "benchmarks", "reminderOn", "reminderHour"] { d.removeObject(forKey: key) }
+            for key in [Store.profileKey, "logs", "benchmarks", "reminderOn", "reminderHour"] { d.removeObject(forKey: key) }
         }
         reminderOn = d.bool(forKey: "reminderOn")
         reminderHour = d.object(forKey: "reminderHour") as? Int ?? 7
-        profile = load("profile")
+        profile = load(Store.profileKey)
         logs = load("logs") ?? [:]
         benchmarks = load("benchmarks") ?? []
         // Launching with -demo skips onboarding; used for automated screenshots.
@@ -46,7 +48,7 @@ final class Store: ObservableObject {
 
     private func rebuild() {
         guard let p = profile else { weeks = []; index = [:]; return }
-        weeks = PlanGenerator.weeks(for: p)
+        weeks = PlanGenerator.weeks(for: p, tweaks: tweaks)
         var map: [String: Workout] = [:]
         for week in weeks { for day in week.days { map[day.id] = day } }
         index = map
@@ -54,17 +56,37 @@ final class Store: ObservableObject {
 
     // MARK: Profile
 
-    func setProfile(_ p: Profile) {
+    func setProfile(_ new: Profile) {
+        var p = new
+        // A max that was just changed becomes the new starting point for that lift's progression.
+        if let old = profile {
+            for lift in Lift.allCases where abs(old.max(lift) - p.max(lift)) > 0.01 {
+                p.maxDates[lift.rawValue] = Cal.key(Date())
+            }
+            if old.planStart != p.planStart { p.maxDates = [:] }
+        }
         profile = p
-        save(p, "profile")
+        save(p, Store.profileKey)
         rebuild()
     }
 
     nonisolated static func defaultProfile() -> Profile {
-        // HYROX Atlanta is listed for 23-25 April 2027; Saturday is the default.
-        let race = Cal.calendar.date(from: DateComponents(year: 2027, month: 4, day: 24, hour: 12)) ?? Date()
-        let fallback = Cal.add(140, to: Date())
-        return Profile(raceDate: race > Date() ? race : fallback, planStart: Cal.day(Date()))
+        Profile(raceDate: Cal.add(112, to: Date()), planStart: Cal.day(Date()))
+    }
+
+    /// Easy and hard ratings from finished lift sessions, as adjustments to the following weeks.
+    private var tweaks: [Tweak] {
+        logs.flatMap { id, entry -> [Tweak] in
+            guard entry.done, let feel = entry.feel, feel != 0 else { return [] }
+            return (entry.lifts ?? []).compactMap { Lift(rawValue: $0) }
+                .map { Tweak(day: id, lift: $0, pct: feel > 0 ? 0.025 : -0.05) }
+        }
+        .sorted { $0.day < $1.day }
+    }
+
+    /// This week's working max for a lift, in kg.
+    func currentMax(_ lift: Lift) -> Double {
+        currentWeek?.maxes[lift] ?? profile?.max(lift) ?? 0
     }
 
     // MARK: Plan lookups
@@ -77,7 +99,7 @@ final class Store: ObservableObject {
         return weeks.first { week in week.days.contains { $0.id == key } }
     }
     var daysToRace: Int {
-        guard let p = profile else { return 0 }
+        guard let p = profile, p.goal != .open else { return 0 }
         return Cal.days(from: Date(), to: p.raceDate)
     }
 
@@ -86,22 +108,29 @@ final class Store: ObservableObject {
     func log(for id: String) -> LogEntry? { logs[id] }
     func isDone(_ id: String) -> Bool { logs[id]?.done == true }
 
-    func complete(_ id: String, rpe: Int, notes: String) {
+    func complete(_ id: String, rpe: Int, notes: String, feel: Int? = nil) {
         var entry = logs[id] ?? LogEntry(completedAt: Date())
         entry.completedAt = Date()
         entry.feltRPE = rpe
         entry.notes = notes
         entry.done = true
+        entry.feel = feel
+        entry.lifts = feel == nil ? nil : workout(id: id)?.lifts.map { $0.rawValue }
         logs[id] = entry
         save(logs, "logs")
+        if feel != nil { rebuild() }
     }
 
     func uncomplete(_ id: String) {
         guard var entry = logs[id] else { return }
         entry.done = false
         entry.feltRPE = nil
+        let rated = entry.feel != nil
+        entry.feel = nil
+        entry.lifts = nil
         logs[id] = entry
         save(logs, "logs")
+        if rated { rebuild() }
     }
 
     func toggleCheck(_ id: String, _ key: String) {
@@ -139,10 +168,20 @@ final class Store: ObservableObject {
 
     // MARK: Benchmarks
 
-    func addBenchmark(_ b: Benchmark) {
+    /// Saves a result and, when asked, feeds it back into the plan's paces or loads.
+    func addBenchmark(_ b: Benchmark, apply: Bool = false) {
         benchmarks.append(b)
         benchmarks.sort { $0.date > $1.date }
         save(benchmarks, "benchmarks")
+        guard apply, var p = profile else { return }
+        if b.test == Benchmark.fiveK, b.seconds >= 14 * 60 {
+            p.fiveKSeconds = b.seconds
+        } else if let lift = Lift.allCases.first(where: { $0.title == b.test }), let max = b.estimatedMax {
+            p.maxes[lift.rawValue] = max
+        } else {
+            return
+        }
+        setProfile(p)
     }
 
     func deleteBenchmark(_ b: Benchmark) {
@@ -164,7 +203,7 @@ final class Store: ObservableObject {
             }
             let content = UNMutableNotificationContent()
             content.title = "Today's session is ready"
-            content.body = "Open Rox Daily to see your workout."
+            content.body = "Open Rox Daily to see today's lift or run."
             content.sound = .default
             let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: hour, minute: 0), repeats: true)
             try? await center.add(UNNotificationRequest(identifier: "daily", content: content, trigger: trigger))

@@ -38,7 +38,7 @@ struct TodayView: View {
                     } else {
                         Card {
                             Text("No session scheduled").font(.headline)
-                            Text("Today is outside your plan. Open settings to set a new race date.")
+                            Text("Today is outside your plan. Open settings to set a new goal.")
                                 .font(.subheadline).foregroundStyle(Theme.muted)
                         }
                     }
@@ -64,14 +64,24 @@ struct TodayView: View {
         }
     }
 
+    private var racing: Bool { (store.profile?.goal ?? .open) != .open }
+
     private var countdown: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(max(store.daysToRace, 0))")
-                        .font(.system(size: 54, weight: .heavy, design: .rounded))
-                    Text(store.daysToRace <= 0 ? "Race day" : "days to HYROX \(store.profile?.city ?? "")")
-                        .font(.subheadline.weight(.medium)).opacity(0.9)
+                    if racing {
+                        Text("\(max(store.daysToRace, 0))")
+                            .font(.system(size: 54, weight: .heavy, design: .rounded))
+                        Text(store.daysToRace <= 0 ? "Race day" : "days to your \(store.profile?.goal.name ?? "race")")
+                            .font(.subheadline.weight(.medium)).opacity(0.9)
+                    } else {
+                        let n = store.currentWeek?.number ?? 1
+                        Text("Week \(n)")
+                            .font(.system(size: 44, weight: .heavy, design: .rounded))
+                        Text("Block \((n - 1) / 4 + 1) · week \((n - 1) % 4 + 1) of 4")
+                            .font(.subheadline.weight(.medium)).opacity(0.9)
+                    }
                 }
                 Spacer()
                 if let week = store.currentWeek {
@@ -80,16 +90,18 @@ struct TodayView: View {
                             .font(.caption.weight(.bold))
                             .padding(.horizontal, 10).padding(.vertical, 6)
                             .background(Color.white.opacity(0.2), in: Capsule())
-                        Text("Week \(week.number) of \(store.weeks.count)").font(.caption).opacity(0.9)
+                        if racing { Text("Week \(week.number) of \(store.weeks.count)").font(.caption).opacity(0.9) }
                         Text("\(store.done(in: week))/\(week.sessions) sessions").font(.caption).opacity(0.9)
                     }
                 }
             }
             if let week = store.currentWeek {
-                ProgressView(value: Double(week.number), total: Double(max(store.weeks.count, 1)))
+                ProgressView(value: racing ? Double(week.number) : Double((week.number - 1) % 4 + 1),
+                             total: racing ? Double(max(store.weeks.count, 1)) : 4)
                     .tint(.white)
                     .background(Color.white.opacity(0.25), in: Capsule())
-                Text(week.phase.focus).font(.footnote).opacity(0.9)
+                Text(week.isDeload && !racing ? "Lighter week, then a test: a 5K time trial one block, a lift check the next. Results update your paces and loads." : week.phase.focus)
+                    .font(.footnote).opacity(0.9)
             }
         }
         .foregroundStyle(Color.white)

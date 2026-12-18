@@ -30,12 +30,12 @@ final class RoxDailyUITests: XCTestCase {
 
         // Today
         XCTAssertTrue(app.staticTexts["Today's session"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'days to HYROX Atlanta'")).firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Block 1'")).firstMatch.exists)
 
-        // Plan: open a strength session, tick a row, complete it
+        // Plan: open a lift session, tick a row, complete it
         app.tabBars.buttons["Plan"].tap()
         XCTAssertTrue(app.staticTexts["Week 1"].waitForExistence(timeout: 5))
-        app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Strength: '")).firstMatch.tap()
+        app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Lift: '")).firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Why this session"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Warm-up"].exists)
         // Stopwatch: runs, pauses and resets
@@ -62,18 +62,18 @@ final class RoxDailyUITests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["1/5"].waitForExistence(timeout: 5), "Week 1 should show one of five sessions done")
 
-        // For Time library
-        app.buttons["For Time"].tap()
-        app.staticTexts["Quarter Race"].tap()
-        XCTAssertTrue(app.staticTexts["QUARTER RACE"].waitForExistence(timeout: 5))
+        // Extras library
+        app.buttons["Extras"].tap()
+        app.staticTexts["Barbell Mile"].tap()
+        XCTAssertTrue(app.staticTexts["BARBELL MILE"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
 
         // News: every topic renders, and the live feed returns stories
         app.tabBars.buttons["Today"].tap()
         app.buttons["News"].tap()
         XCTAssertTrue(app.staticTexts["Latest in Atlanta"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Race finder and tickets"].exists)
-        app.buttons["All News"].tap()
+        XCTAssertTrue(app.staticTexts["Find a race near Atlanta"].exists)
+        app.buttons["Hybrid"].tap()
         XCTAssertTrue(app.staticTexts["Latest"].waitForExistence(timeout: 5))
         let story = app.images["arrow.up.right"].firstMatch
         XCTAssertTrue(story.waitForExistence(timeout: 30), "Live news feed returned no stories")
@@ -107,14 +107,13 @@ final class RoxDailyUITests: XCTestCase {
         app.buttons["Close timer"].tap()
         XCTAssertTrue(app.staticTexts["Recent"].waitForExistence(timeout: 5), "A run with a finished round should be logged")
 
-        // Race: pacing card and a station guide
-        app.tabBars.buttons["Race"].tap()
-        XCTAssertTrue(app.staticTexts["Each 1 km run"].waitForExistence(timeout: 5))
-        let wallBalls = app.staticTexts["100 reps · 6 kg (13 lb) to 3.00 m (about 10 ft)"]
-        reveal(wallBalls)
-        wallBalls.tap()
-        XCTAssertTrue(app.staticTexts["Technique"].waitForExistence(timeout: 5))
-        app.navigationBars.buttons.firstMatch.tap()
+        // Goal: paces, this week's bar weights and the plan rules
+        app.tabBars.buttons["Goal"].tap()
+        XCTAssertTrue(app.staticTexts["Threshold"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Run far, lift heavy"].exists)
+        // Default squat max is 185 lb; week one is 4 x 6 at 72.5%, rounded to 135 lb.
+        reveal(app.staticTexts["4 x 6 @ 135 lb"])
+        reveal(app.staticTexts["Long runs grow slowly"])
 
         // Progress: add a benchmark
         app.tabBars.buttons["Progress"].tap()
@@ -146,7 +145,7 @@ final class RoxDailyUITests: XCTestCase {
 
         app.buttons["Save"].tap()
         app.tabBars.buttons["Plan"].tap()
-        // The Plan tab was left on its For Time segment; switch back to the weeks.
+        // The Plan tab was left on its Extras segment; switch back to the weeks.
         app.scrollViews.buttons["Plan"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["1/4"].waitForExistence(timeout: 5), "Plan should rebuild to four sessions a week")
 

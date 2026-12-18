@@ -17,14 +17,17 @@ struct Paces {
     var interval: Double { fiveK * 1.0 }
     /// Short, fast repeats (400 m).
     var speed: Double { fiveK * 0.94 }
-    /// Sustainable run pace between stations on race day.
-    var race: Double { fiveK * 1.15 }
+
+    /// Predicted time in seconds for a distance, from the 5 km time (Riegel's formula).
+    func predict(km: Double) -> Int { Int((fiveK * 5 * pow(km / 5, 1.06)).rounded()) }
+    /// Predicted race pace for a goal distance.
+    func goal(_ goal: Goal) -> Double { Double(predict(km: goal.km)) / goal.km }
+    func goalText(_ goal: Goal) -> String { Fmt.paceBoth(self.goal(goal)) }
 
     var easyText: String { "\(Fmt.pace(easyFast))-\(Fmt.pace(easySlow)) /km (\(Fmt.pace(easyFast * Fmt.mile))-\(Fmt.pace(easySlow * Fmt.mile)) /mi)" }
     var thresholdText: String { Fmt.paceBoth(threshold) }
     var intervalText: String { Fmt.paceBoth(interval) }
     var speedText: String { Fmt.paceBoth(speed) }
-    var raceText: String { Fmt.paceBoth(race) }
 
     /// Time for a rep of the given distance at a pace, e.g. "3:12".
     func rep(_ meters: Double, at pace: Double) -> String {
@@ -34,6 +37,18 @@ struct Paces {
 
 enum Fmt {
     static let mile = 1.609344
+    static let lbPerKg = 2.20462
+
+    /// A bar weight in the athlete's units, rounded to what plates allow.
+    static func load(_ kg: Double, imperial: Bool) -> String {
+        if imperial { return "\(Int((kg * lbPerKg / 5).rounded()) * 5) lb" }
+        let k = (kg / 2.5).rounded() * 2.5
+        return (k == k.rounded() ? String(Int(k)) : String(format: "%.1f", k)) + " kg"
+    }
+
+    static func dist(_ km: Double, imperial: Bool) -> String {
+        imperial ? String(format: "%.0f mi", km / mile) : String(format: "%.0f km", km)
+    }
 
     static func clock(_ seconds: Int) -> String {
         let s = max(seconds, 0)
