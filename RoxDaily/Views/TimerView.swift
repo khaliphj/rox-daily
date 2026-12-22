@@ -140,7 +140,7 @@ struct TimerRunView: View {
 
     private var detail: String {
         if engine.status == .finished { return "\(engine.routine.rounds) rounds complete" }
-        if engine.phase.kind == .prepare { return "First bell starts round 1" }
+        if engine.phase.kind == .prepare { return "Two bells start round 1" }
         return "Round \(engine.phase.round) of \(engine.routine.rounds)"
     }
 
@@ -299,7 +299,7 @@ struct RoutineEditor: View {
                 } header: {
                     Text("Bell")
                 } footer: {
-                    Text("One bell starts each work split, two start a rest, and three end the session. The bell rings with the silent switch on and with the phone locked.")
+                    Text("Two loud bells mean go. One loud bell means stop: the start of a rest, or the end of the session. The bell rings with the silent switch on and with the phone locked.")
                 }
                 if !isNew {
                     Section {

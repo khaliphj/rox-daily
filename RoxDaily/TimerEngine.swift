@@ -42,7 +42,6 @@ final class BellPlayer {
         switch sound {
         case .one: samples = Bell.strikes(1)
         case .two: samples = Bell.strikes(2)
-        case .three: samples = Bell.strikes(3)
         case .tick: samples = Bell.tick()
         }
         guard let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
@@ -55,7 +54,7 @@ final class BellPlayer {
 
     /// Builds the bell sounds ahead of the first start so it is instant.
     func warmUp() {
-        for sound in [Cue.Sound.one, .two, .three, .tick] { _ = buffer(sound) }
+        for sound in [Cue.Sound.one, .two, .tick] { _ = buffer(sound) }
     }
 
     /// Replaces everything queued with `cues`, timed from now.
@@ -242,7 +241,7 @@ final class TimerEngine: ObservableObject {
         elapsed = total
         stopClock()
         status = .finished
-        if ring { bell.preview(.three) } else { bell.silence(after: 5) }
+        if ring { bell.preview(.one) } else { bell.silence(after: 5) }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         logSession()
     }
@@ -261,7 +260,7 @@ final class TimerEngine: ObservableObject {
         onSession?(TimerSession(date: Date(), name: routine.name, seconds: worked, rounds: completedRounds))
     }
 
-    func ringPreview() { bell.preview(.one) }
+    func ringPreview() { bell.preview(.two) }
 }
 
 /// Saved routines and the log of timer sessions.

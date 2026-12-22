@@ -38,13 +38,13 @@ struct Routine: Codable, Identifiable, Hashable {
     }
 
     /// Every sound still to come, timed in seconds from `position`.
-    /// One bell starts a work split, two start a rest, three end the session.
+    /// Two bells mean go (a work split starts); one bell means stop (a rest starts, or the session ends).
     func cues(from position: Double) -> [Cue] {
         var out: [Cue] = []
         for phase in phases {
             let start = Double(phase.start)
             if phase.kind != .prepare, start >= position - 0.05 {
-                out.append(Cue(time: max(0, start - position), sound: phase.kind == .work ? .one : .two))
+                out.append(Cue(time: max(0, start - position), sound: phase.kind == .work ? .two : .one))
             }
             if ticks, phase.seconds > 3 {
                 let end = Double(phase.start + phase.seconds)
@@ -54,7 +54,7 @@ struct Routine: Codable, Identifiable, Hashable {
             }
         }
         if Double(total) > position {
-            out.append(Cue(time: Double(total) - position, sound: .three))
+            out.append(Cue(time: Double(total) - position, sound: .one))
         }
         return out
     }
@@ -79,7 +79,7 @@ struct Split: Hashable {
 }
 
 struct Cue {
-    enum Sound: Hashable { case one, two, three, tick }
+    enum Sound: Hashable { case one, two, tick }
     let time: Double
     let sound: Sound
 }
@@ -125,7 +125,8 @@ enum Bell {
         return out.map { Float($0) }
     }
 
-    /// `count` strikes in quick succession, mixed and normalised.
+    /// `count` strikes in quick succession, mixed, then pushed hard into a soft limiter so the
+    /// bell is as loud as the phone can play it.
     static func strikes(_ count: Int, gap: Double = 0.36) -> [Float] {
         let one = strike()
         let step = Int(sampleRate * gap)
@@ -134,7 +135,8 @@ enum Bell {
             for i in 0..<one.count { out[k * step + i] += one[i] }
         }
         let peak = out.map { abs($0) }.max() ?? 1
-        return out.map { $0 / peak * 0.95 }
+        let drive: Float = 2.5
+        return out.map { tanh($0 / peak * drive) / tanh(drive) * 0.98 }
     }
 
     static func tick() -> [Float] {
