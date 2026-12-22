@@ -1,0 +1,960 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test -project RoxDaily.xcodeproj -scheme RoxDaily -configuration Debug -destination "platform=iOS Simulator,id=30C6870E-AA68-44A7-B12E-03E531DF4DD1" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:30C6870E-AA68-44A7-B12E-03E531DF4DD1, OS:18.5, name:iPhone 16 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:30C6870E-AA68-44A7-B12E-03E531DF4DD1, OS:18.5, name:iPhone 16 Pro }
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'RoxDailyUITests' in project 'RoxDaily'
+        ➜ Explicit dependency on target 'RoxDaily' in project 'RoxDaily'
+    Target 'RoxDaily' in project 'RoxDaily' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 59553c7bc2a9e8e4151df84c8fe9c194
+Build description path: /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/XCBuildData/59553c7bc2a9e8e4151df84c8fe9c194.xcbuilddata
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+    cd /Users/runner/work/rox-daily/rox-daily/RoxDaily.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -o /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/rox-daily/rox-daily/build/Build/Products
+    cd /Users/runner/work/rox-daily/rox-daily/RoxDaily.xcodeproj
+    builtin-create-build-directory /Users/runner/work/rox-daily/rox-daily/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex
+    cd /Users/runner/work/rox-daily/rox-daily/RoxDaily.xcodeproj
+    builtin-create-build-directory /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily-34053bfc51bea291f5819ca745dfc49f-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/rox-daily/rox-daily/RoxDaily.xcodeproj
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily-34053bfc51bea291f5819ca745dfc49f-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/rox-daily/rox-daily/RoxDaily.xcodeproj
+    builtin-create-build-directory /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/rox-daily/rox-daily/RoxDaily.xcodeproj
+    builtin-create-build-directory /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/empty-RoxDailyUITests.plist (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/empty-RoxDailyUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.hmap (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyStaticMetadataFileList (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyMetadataFileList (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-project-headers.hmap (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-own-target-headers.hmap (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-generated-files.hmap (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-target-headers.hmap (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-non-framework-target-headers.hmap (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_const_extract_protocols.json (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftFileList (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftConstValuesFileList (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.LinkFileList (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-OutputFileMap.json (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.hmap (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyStaticMetadataFileList (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyMetadataFileList (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-project-headers.hmap (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-own-target-headers.hmap (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-generated-files.hmap (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-target-headers.hmap (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-non-framework-target-headers.hmap (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-DebugDylibPath-normal-arm64.txt (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-DebugDylibInstallName-normal-arm64.txt (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_const_extract_protocols.json (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftFileList (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftConstValuesFileList (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.LinkFileList (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-OutputFileMap.json (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    write-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-OutputFileMap.json
+
+MkDir /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /bin/mkdir -p /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest
+
+MkDir /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /bin/mkdir -p /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app
+
+Ld /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/__preview.dylib normal (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -install_name @rpath/RoxDaily.debug.dylib -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_dependency_info.dat -o /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/__preview.dylib
+
+MkDir /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/unthinned (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /bin/mkdir -p /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /bin/mkdir -p /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/rox-daily/rox-daily/RoxDaily/Assets.xcassets (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/rox-daily/rox-daily/RoxDaily/Assets.xcassets --compile /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.roxdaily.trainer.k7q2 --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app /Users/runner/work/rox-daily/rox-daily/RoxDaily/Assets.xcassets (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/actool /Users/runner/work/rox-daily/rox-daily/RoxDaily/Assets.xcassets --compile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone17,1 --filter-for-device-os-version 18.5 --development-region en --target-device iphone --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver RoxDaily normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RoxDaily -Onone -enforce-exclusivity\=checked @/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/rox-daily/rox-daily/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-generated-files.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-own-target-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-project-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-Swift.h -working-directory /Users/runner/work/rox-daily/rox-daily -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ RoxDaily (in target 'RoxDaily' from project 'RoxDaily')
+EmitSwiftModule normal arm64 (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 Compiling\ IntervalTimer.swift,\ Models.swift,\ News.swift,\ Paces.swift,\ PlanGenerator.swift,\ NewsView.swift,\ GoalView.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/IntervalTimer.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/Models.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/News.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/Paces.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/PlanGenerator.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/NewsView.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/GoalView.swift (in target 'RoxDaily' from project 'RoxDaily')
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/IntervalTimer.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/Models.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/News.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/Paces.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/PlanGenerator.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/NewsView.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/GoalView.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 Compiling\ RoxDailyApp.swift,\ PlanView.swift,\ Store.swift,\ ProfileForm.swift,\ TimerEngine.swift,\ StatsView.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/RoxDailyApp.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/PlanView.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Store.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/ProfileForm.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/TimerEngine.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/StatsView.swift (in target 'RoxDaily' from project 'RoxDaily')
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/RoxDailyApp.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/PlanView.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Store.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/ProfileForm.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/TimerEngine.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/StatsView.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+LinkAssetCatalog /Users/runner/work/rox-daily/rox-daily/RoxDaily/Assets.xcassets (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-linkAssetCatalog --thinned /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app --plist-output /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/AppIcon60x60@2x.png (in target 'RoxDaily' from project 'RoxDaily')
+note: Emplaced /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/AppIcon76x76@2x~ipad.png (in target 'RoxDaily' from project 'RoxDaily')
+note: Emplaced /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Assets.car (in target 'RoxDaily' from project 'RoxDaily')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for RoxDaily (in target 'RoxDaily' from project 'RoxDaily')
+
+SwiftDriver\ Compilation\ Requirements RoxDaily normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RoxDaily -Onone -enforce-exclusivity\=checked @/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/rox-daily/rox-daily/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-generated-files.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-own-target-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-project-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-Swift.h -working-directory /Users/runner/work/rox-daily/rox-daily -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Info.plist /Users/runner/work/rox-daily/rox-daily/RoxDaily-Info.plist (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-infoPlistUtility /Users/runner/work/rox-daily/rox-daily/RoxDaily-Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/assetcatalog_generated_info.plist -o /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Info.plist
+
+SwiftMergeGeneratedHeaders /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/RoxDaily-Swift.h /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-Swift.h (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-Swift.h -o /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/RoxDaily-Swift.h
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftmodule (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftmodule /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftdoc (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftdoc /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.abi.json (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.abi.json /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftsourceinfo (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftsourceinfo /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ Theme.swift,\ TimerView.swift,\ TodayView.swift,\ Library.swift,\ WorkoutViews.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/Theme.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/TimerView.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/TodayView.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/Library.swift /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/WorkoutViews.swift /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'RoxDaily' from project 'RoxDaily')
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/Theme.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/TimerView.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/TodayView.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Core/Library.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDaily/Views/WorkoutViews.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Theme.swift, TimerView.swift, TodayView.swift, Library.swift, WorkoutViews.swift, GeneratedAssetSymbols.swift (in target 'RoxDaily' from project 'RoxDaily')
+
+SwiftDriver RoxDailyUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RoxDailyUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/rox-daily/rox-daily/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-generated-files.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-project-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-Swift.h -working-directory /Users/runner/work/rox-daily/rox-daily -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ RoxDailyUITests.swift /Users/runner/work/rox-daily/rox-daily/RoxDailyUITests/RoxDailyUITests.swift (in target 'RoxDailyUITests' from project 'RoxDaily')
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDailyUITests/RoxDailyUITests.swift (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ RoxDailyUITests (in target 'RoxDailyUITests' from project 'RoxDaily')
+
+SwiftCompile normal arm64 /Users/runner/work/rox-daily/rox-daily/RoxDailyUITests/RoxDailyUITests.swift (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling IntervalTimer.swift, Models.swift, News.swift, Paces.swift, PlanGenerator.swift, NewsView.swift, GoalView.swift (in target 'RoxDaily' from project 'RoxDaily')
+
+SwiftDriverJobDiscovery normal arm64 Compiling RoxDailyApp.swift, PlanView.swift, Store.swift, ProfileForm.swift, TimerEngine.swift, StatsView.swift (in target 'RoxDaily' from project 'RoxDaily')
+
+SwiftDriver\ Compilation RoxDaily normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RoxDaily -Onone -enforce-exclusivity\=checked @/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/rox-daily/rox-daily/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64 -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-generated-files.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-own-target-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-project-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily-Swift.h -working-directory /Users/runner/work/rox-daily/rox-daily -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily.debug.dylib normal (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.LinkFileList -install_name @rpath/RoxDaily.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-ExecutorLinkFileList-normal-arm64.txt (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    construct-stub-executor-link-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily.debug.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'RoxDaily' from project 'RoxDaily')
+
+Ld /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily normal (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily.debug.dylib -o /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily
+
+ExtractAppIntentsMetadata (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name RoxDaily --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.roxdaily.trainer.k7q2 --output /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily --dependency-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily_dependency_info.dat --stringsdata-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftFileList --metadata-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/Objects-normal/arm64/RoxDaily.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-22 14:19:29.574 appintentsmetadataprocessor[4776:18332] Starting appintentsmetadataprocessor export
+2026-12-22 14:19:29.583 appintentsmetadataprocessor[4776:18332] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/RoxDaily.debug.dylib --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Frameworks --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/PlugIns --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/SystemExtensions --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Info.plist --temp-dir-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/ssu --bundle-id com.roxdaily.trainer.k7q2 --product-path /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app --extracted-metadata-path /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app/Metadata.appintents --metadata-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDaily.build/RoxDaily.DependencyMetadataFileList --archive-ssu-assets
+2026-12-22 14:19:29.747 appintentsnltrainingprocessor[4778:18350] Parsing options for appintentsnltrainingprocessor
+2026-12-22 14:19:29.750 appintentsnltrainingprocessor[4778:18350] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-RegisterExecutionPolicyException /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app
+
+Validate /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-validationUtility /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app (in target 'RoxDaily' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /usr/bin/touch -c /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDaily.app
+
+ProcessInfoPlistFile /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Info.plist /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/empty-RoxDailyUITests.plist (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-infoPlistUtility /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/empty-RoxDailyUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for RoxDailyUITests (in target 'RoxDailyUITests' from project 'RoxDaily')
+
+SwiftDriver\ Compilation\ Requirements RoxDailyUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RoxDailyUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/rox-daily/rox-daily/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-generated-files.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-project-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-Swift.h -working-directory /Users/runner/work/rox-daily/rox-daily -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftmodule (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftmodule /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources/RoxDailyUITests-Swift.h /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-Swift.h (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-Swift.h -o /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources/RoxDailyUITests-Swift.h
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftdoc (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftdoc /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.abi.json (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.abi.json /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftsourceinfo (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftsourceinfo /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling RoxDailyUITests.swift (in target 'RoxDailyUITests' from project 'RoxDaily')
+
+SwiftDriver\ Compilation RoxDailyUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RoxDailyUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/rox-daily/rox-daily/build/Index.noindex/DataStore -swift-version 5 -I /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -I /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/rox-daily/rox-daily/build/SDKStatCaches.noindex/iphonesimulator18.5-22F76-96ae0914227b19deccb34b33ba7b5dea.sdkstatcache -output-file-map /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/rox-daily/rox-daily/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-generated-files.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests-project-headers.hmap -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests-Swift.h -working-directory /Users/runner/work/rox-daily/rox-daily -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/RoxDailyUITests normal (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.swiftmodule -framework XCTest -lXCTestSwiftSupport -o /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/RoxDailyUITests
+
+CopySwiftLibs /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/RoxDailyUITests --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Frameworks --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/PlugIns --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name RoxDailyUITests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.roxdaily.trainer.k7q2.uitests --output /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/RoxDailyUITests --dependency-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests_dependency_info.dat --stringsdata-file /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftFileList --metadata-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/Objects-normal/arm64/RoxDailyUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-22 14:19:36.482 appintentsmetadataprocessor[5176:19348] Starting appintentsmetadataprocessor export
+2026-12-22 14:19:36.489 appintentsmetadataprocessor[5176:19348] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/ssu --bundle-id com.roxdaily.trainer.k7q2.uitests --product-path /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest --extracted-metadata-path /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/rox-daily/rox-daily/build/Build/Intermediates.noindex/RoxDaily.build/Debug-iphonesimulator/RoxDailyUITests.build/RoxDailyUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-22 14:19:36.519 appintentsnltrainingprocessor[5177:19349] Parsing options for appintentsnltrainingprocessor
+2026-12-22 14:19:36.520 appintentsnltrainingprocessor[5177:19349] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /bin/mkdir -p /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/RoxDailyUITests-Runner (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/RoxDailyUITests-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Info.plist /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME RoxDailyUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.roxdaily.trainer.k7q2.uitests.xctrunner --macro-expansion TESTPRODUCTNAME RoxDailyUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.roxdaily.trainer.k7q2.uitests --copy-value UIDeviceFamily /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest/Info.plist --outdir /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PkgInfo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    builtin-RegisterExecutionPolicyException /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest
+
+Touch /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest (in target 'RoxDailyUITests' from project 'RoxDaily')
+    cd /Users/runner/work/rox-daily/rox-daily
+    /usr/bin/touch -c /Users/runner/work/rox-daily/rox-daily/build/Build/Products/Debug-iphonesimulator/RoxDailyUITests-Runner.app/PlugIns/RoxDailyUITests.xctest
+
+2026-12-22 14:22:58.821406+0000 RoxDailyUITests-Runner[12971:39652] [Default] Running tests...
+2026-12-22 14:22:58.858747+0000 RoxDailyUITests-Runner[12971:40222] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-22 14:22:58.901152+0000 RoxDailyUITests-Runner[12971:40222] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-22 14:23:24.526.
+Test Suite 'RoxDailyUITests.xctest' started at 2026-12-22 14:23:24.526.
+Test Suite 'RoxDailyUITests' started at 2026-12-22 14:23:24.527.
+Test Case '-[RoxDailyUITests.RoxDailyUITests testFullFlow]' started.
+    t =     0.00s Start Test at 2026-12-22 14:23:24.528
+    t =     0.87s Set Up
+    t =     0.87s Open com.roxdaily.trainer.k7q2
+    t =     0.87s     Launch com.roxdaily.trainer.k7q2
+    t =    17.33s         Setting up automation session
+    t =    17.48s         Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    18.50s Tap "Get started" Button
+    t =    18.50s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    18.50s     Find the "Get started" Button
+    t =    18.69s     Check for interrupting elements affecting "Get started" Button
+    t =    18.83s     Synthesize event
+    t =    19.34s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    20.03s Waiting 5.0s for "Set up your plan" StaticText to exist
+    t =    21.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Set up your plan" StaticText`
+    t =    21.09s         Checking existence of `"Set up your plan" StaticText`
+    t =    21.30s Checking existence of `"Build my plan" Button`
+    t =    21.37s Swipe up Target Application 'com.roxdaily.trainer.k7q2'
+    t =    21.37s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    21.38s     Find the Target Application 'com.roxdaily.trainer.k7q2'
+    t =    21.44s     Check for interrupting elements affecting "Rox Daily" Application
+    t =    21.53s     Synthesize event
+    t =    21.98s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    22.63s Checking existence of `"Build my plan" Button`
+    t =    22.86s Find the "Build my plan" Button
+    t =    22.98s Waiting 5.0s for "Build my plan" Button to exist
+    t =    24.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Build my plan" Button`
+    t =    24.02s         Checking existence of `"Build my plan" Button`
+    t =    24.10s Tap "Build my plan" Button
+    t =    24.10s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    24.10s     Find the "Build my plan" Button
+    t =    24.19s     Check for interrupting elements affecting "Build my plan" Button
+    t =    24.27s     Synthesize event
+    t =    24.57s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    25.80s Waiting 5.0s for "Today's session" StaticText to exist
+    t =    26.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Today's session" StaticText`
+    t =    26.84s         Checking existence of `"Today's session" StaticText`
+    t =    26.95s Checking existence of `StaticText (First Match)`
+    t =    26.99s Tap "Plan" Button
+    t =    26.99s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    27.00s     Find the "Plan" Button
+    t =    27.06s     Check for interrupting elements affecting "calendar" Button
+    t =    27.12s     Synthesize event
+    t =    27.42s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    28.01s Waiting 5.0s for "Week 1" StaticText to exist
+    t =    29.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Week 1" StaticText`
+    t =    29.05s         Checking existence of `"Week 1" StaticText`
+    t =    29.55s Tap StaticText (First Match)
+    t =    29.55s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    29.55s     Find the StaticText (First Match)
+    t =    29.86s     Check for interrupting elements affecting "Lift: Squat Day" StaticText
+    t =    30.10s     Synthesize event
+    t =    30.46s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    30.48s Waiting 5.0s for "Why this session" StaticText to exist
+    t =    31.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Why this session" StaticText`
+    t =    31.52s         Checking existence of `"Why this session" StaticText`
+    t =    31.67s Checking existence of `"Warm-up" StaticText`
+    t =    31.75s Checking existence of `"Start stopwatch" Button`
+    t =    31.84s Find the "Start stopwatch" Button
+    t =    31.95s Swipe up Target Application 'com.roxdaily.trainer.k7q2'
+    t =    31.95s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    31.95s     Find the Target Application 'com.roxdaily.trainer.k7q2'
+    t =    32.11s     Check for interrupting elements affecting "Rox Daily" Application
+    t =    32.16s     Synthesize event
+    t =    32.59s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    34.76s Checking existence of `"play.fill" Button`
+    t =    34.84s Find the "play.fill" Button
+    t =    34.92s Swipe up Target Application 'com.roxdaily.trainer.k7q2'
+    t =    34.93s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    34.93s     Find the Target Application 'com.roxdaily.trainer.k7q2'
+    t =    34.95s     Check for interrupting elements affecting "Rox Daily" Application
+    t =    35.00s     Synthesize event
+    t =    35.42s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    36.01s Checking existence of `"play.fill" Button`
+    t =    36.10s Find the "play.fill" Button
+    t =    36.20s Waiting 5.0s for "play.fill" Button to exist
+    t =    37.24s     Checking `Expect predicate `existsNoRetry == 1` for object "play.fill" Button`
+    t =    37.24s         Checking existence of `"play.fill" Button`
+    t =    37.31s Find the "stopwatch" StaticText
+    t =    37.37s Tap "play.fill" Button
+    t =    37.37s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    37.38s     Find the "play.fill" Button
+    t =    37.41s     Check for interrupting elements affecting "play.fill" Button
+    t =    37.47s     Synthesize event
+    t =    37.80s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    40.82s Tap "Pause stopwatch" Button
+    t =    40.83s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    40.84s     Find the "Pause stopwatch" Button
+    t =    41.06s     Check for interrupting elements affecting "pause.fill" Button
+    t =    41.14s     Synthesize event
+    t =    41.52s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    41.55s Find the "stopwatch" StaticText
+    t =    43.72s Find the "stopwatch" StaticText
+    t =    43.82s Tap "Reset stopwatch" Button
+    t =    43.82s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    43.83s     Find the "Reset stopwatch" Button
+    t =    43.86s     Check for interrupting elements affecting "arrow.counterclockwise" Button
+    t =    43.94s     Synthesize event
+    t =    44.30s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    44.31s Find the "stopwatch" StaticText
+    t =    44.35s Checking existence of `"Mark complete" Button`
+    t =    44.45s Find the "Mark complete" Button
+    t =    44.52s Waiting 5.0s for "Mark complete" Button to exist
+    t =    45.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Mark complete" Button`
+    t =    45.58s         Checking existence of `"Mark complete" Button`
+    t =    45.69s Tap "Mark complete" Button
+    t =    45.69s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    45.69s     Find the "Mark complete" Button
+    t =    45.74s     Check for interrupting elements affecting "Mark complete" Button
+    t =    45.81s     Synthesize event
+    t =    46.17s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    46.70s Waiting 5.0s for "Log session" NavigationBar to exist
+    t =    47.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Log session" NavigationBar`
+    t =    47.73s         Checking existence of `"Log session" NavigationBar`
+    t =    47.92s Tap "Save" Button
+    t =    47.92s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    47.93s     Find the "Save" Button
+    t =    47.99s     Check for interrupting elements affecting "Save" Button
+    t =    48.09s     Synthesize event
+    t =    48.40s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    48.63s Waiting 5.0s for "Completed · tap to undo" Button to exist
+    t =    49.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Completed · tap to undo" Button`
+    t =    49.65s         Checking existence of `"Completed · tap to undo" Button`
+    t =    49.73s Tap Button (First Match)
+    t =    49.73s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    49.74s     Find the Button (First Match)
+    t =    49.87s     Check for interrupting elements affecting "Back" Button
+    t =    49.95s     Synthesize event
+    t =    50.30s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    50.42s Waiting 5.0s for "1/5" StaticText to exist
+    t =    51.45s     Checking `Expect predicate `existsNoRetry == 1` for object "1/5" StaticText`
+    t =    51.45s         Checking existence of `"1/5" StaticText`
+    t =    51.83s Tap "Extras" Button
+    t =    51.83s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    51.83s     Find the "Extras" Button
+    t =    52.19s     Check for interrupting elements affecting "Extras" Button
+    t =    52.40s     Synthesize event
+    t =    52.79s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    52.89s Tap "Barbell Mile" StaticText
+    t =    52.89s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    52.95s     Find the "Barbell Mile" StaticText
+    t =    53.07s     Check for interrupting elements affecting "Barbell Mile" StaticText
+    t =    53.13s     Synthesize event
+    t =    53.47s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    53.90s Waiting 5.0s for "BARBELL MILE" StaticText to exist
+    t =    54.91s     Checking `Expect predicate `existsNoRetry == 1` for object "BARBELL MILE" StaticText`
+    t =    54.91s         Checking existence of `"BARBELL MILE" StaticText`
+    t =    54.96s Tap Button (First Match)
+    t =    54.96s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    54.96s     Find the Button (First Match)
+    t =    55.01s     Check for interrupting elements affecting "Back" Button
+    t =    55.05s     Synthesize event
+    t =    55.36s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    55.70s Tap "Today" Button
+    t =    55.70s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    55.70s     Find the "Today" Button
+    t =    55.78s     Check for interrupting elements affecting "house.fill" Button
+    t =    55.81s     Synthesize event
+    t =    56.13s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    56.66s Tap "News" Button
+    t =    56.66s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    56.68s     Find the "News" Button
+    t =    56.78s     Check for interrupting elements affecting "newspaper" Button
+    t =    56.82s     Synthesize event
+    t =    57.13s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    57.21s Waiting 5.0s for "Latest in Atlanta" StaticText to exist
+    t =    58.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Latest in Atlanta" StaticText`
+    t =    58.25s         Checking existence of `"Latest in Atlanta" StaticText`
+    t =    58.52s Checking existence of `"Find a race near Atlanta" StaticText`
+    t =    58.64s Tap "Hybrid" Button
+    t =    58.64s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    58.65s     Find the "Hybrid" Button
+    t =    58.79s     Check for interrupting elements affecting "Hybrid" Button
+    t =    58.88s     Synthesize event
+    t =    59.20s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    59.26s Waiting 5.0s for "Latest" StaticText to exist
+    t =    60.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Latest" StaticText`
+    t =    60.29s         Checking existence of `"Latest" StaticText`
+    t =    60.39s Waiting 30.0s for "arrow.up.right" Image to exist
+    t =    61.42s     Checking `Expect predicate `existsNoRetry == 1` for object "arrow.up.right" Image`
+    t =    61.42s         Checking existence of `"arrow.up.right" Image`
+    t =    61.52s Tap "Close news" Button
+    t =    61.52s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    61.52s     Find the "Close news" Button
+    t =    61.62s     Check for interrupting elements affecting "xmark" Button
+    t =    61.70s     Synthesize event
+    t =    62.00s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    62.41s Tap "Timer" Button
+    t =    62.41s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    62.43s     Find the "Timer" Button
+    t =    62.52s     Check for interrupting elements affecting "timer" Button
+    t =    62.56s     Synthesize event
+    t =    62.87s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    63.46s Waiting 5.0s for "Routines" StaticText to exist
+    t =    64.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Routines" StaticText`
+    t =    64.51s         Checking existence of `"Routines" StaticText`
+    t =    64.55s Checking existence of `"4:10" StaticText`
+    t =    64.57s Checking existence of `"45:10" StaticText`
+    t =    64.60s Tap "routine-Tabata" Button
+    t =    64.60s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    64.60s     Find the "routine-Tabata" Button
+    t =    64.65s     Check for interrupting elements affecting "routine-Tabata" Button
+    t =    64.71s     Synthesize event
+    t =    65.04s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    65.45s Waiting 5.0s for "timerClock" StaticText to exist
+    t =    66.52s     Checking `Expect predicate `existsNoRetry == 1` for object "timerClock" StaticText`
+    t =    66.52s         Checking existence of `"timerClock" StaticText`
+    t =    66.57s Find the "timerClock" StaticText
+    t =    66.61s Tap "Start timer" Button
+    t =    66.61s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    66.62s     Find the "Start timer" Button
+    t =    66.67s     Check for interrupting elements affecting "Start timer" Button
+    t =    66.73s     Synthesize event
+    t =    67.04s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    70.05s Tap "Pause timer" Button
+    t =    70.05s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    70.06s     Find the "Pause timer" Button
+    t =    70.13s     Check for interrupting elements affecting "Pause timer" Button
+    t =    70.18s     Synthesize event
+    t =    70.51s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    70.54s Find the "timerClock" StaticText
+    t =    72.60s Find the "timerClock" StaticText
+    t =    72.64s Tap "Next split" Button
+    t =    72.64s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    72.64s     Find the "Next split" Button
+    t =    72.68s     Check for interrupting elements affecting "chevron.right" Button
+    t =    72.74s     Synthesize event
+    t =    73.06s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    73.26s Waiting 3.0s for "Work" StaticText to exist
+    t =    74.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Work" StaticText`
+    t =    74.30s         Checking existence of `"Work" StaticText`
+    t =    74.39s Find the "timerClock" StaticText
+    t =    74.44s Checking existence of `"Round 1 of 8" StaticText`
+    t =    74.53s Tap "Next split" Button
+    t =    74.53s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    74.53s     Find the "Next split" Button
+    t =    74.56s     Check for interrupting elements affecting "chevron.right" Button
+    t =    74.60s     Synthesize event
+    t =    74.91s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    74.92s Waiting 3.0s for "Rest" StaticText to exist
+    t =    75.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Rest" StaticText`
+    t =    75.94s         Checking existence of `"Rest" StaticText`
+    t =    75.97s Tap "Reset timer" Button
+    t =    75.97s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    75.98s     Find the "Reset timer" Button
+    t =    76.03s     Check for interrupting elements affecting "arrow.counterclockwise" Button
+    t =    76.05s     Synthesize event
+    t =    76.36s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    76.38s Find the "timerClock" StaticText
+    t =    76.45s Tap "Close timer" Button
+    t =    76.45s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    76.45s     Find the "Close timer" Button
+    t =    76.51s     Check for interrupting elements affecting "xmark" Button
+    t =    76.57s     Synthesize event
+    t =    76.89s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    77.23s Waiting 5.0s for "Recent" StaticText to exist
+    t =    78.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Recent" StaticText`
+    t =    78.29s         Checking existence of `"Recent" StaticText`
+    t =    78.32s Tap "Goal" Button
+    t =    78.32s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    78.33s     Find the "Goal" Button
+    t =    78.35s     Check for interrupting elements affecting "target" Button
+    t =    78.39s     Synthesize event
+    t =    78.70s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    78.83s Waiting 5.0s for "Threshold" StaticText to exist
+    t =    79.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Threshold" StaticText`
+    t =    79.84s         Checking existence of `"Threshold" StaticText`
+    t =    79.97s Checking existence of `"Run far, lift heavy" StaticText`
+    t =    80.02s Checking existence of `"4 x 6 @ 135 lb" StaticText`
+    t =    80.08s Swipe up Target Application 'com.roxdaily.trainer.k7q2'
+    t =    80.08s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    80.08s     Find the Target Application 'com.roxdaily.trainer.k7q2'
+    t =    80.13s     Check for interrupting elements affecting "Rox Daily" Application
+    t =    80.19s     Synthesize event
+    t =    80.62s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    82.79s Checking existence of `"4 x 6 @ 135 lb" StaticText`
+    t =    82.94s Find the "4 x 6 @ 135 lb" StaticText
+    t =    83.05s Waiting 5.0s for "4 x 6 @ 135 lb" StaticText to exist
+    t =    84.06s     Checking `Expect predicate `existsNoRetry == 1` for object "4 x 6 @ 135 lb" StaticText`
+    t =    84.06s         Checking existence of `"4 x 6 @ 135 lb" StaticText`
+    t =    84.13s Checking existence of `"Long runs grow slowly" StaticText`
+    t =    84.20s Find the "Long runs grow slowly" StaticText
+    t =    84.28s Waiting 5.0s for "Long runs grow slowly" StaticText to exist
+    t =    85.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Long runs grow slowly" StaticText`
+    t =    85.31s         Checking existence of `"Long runs grow slowly" StaticText`
+    t =    85.40s Tap "Progress" Button
+    t =    85.40s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    85.40s     Find the "Progress" Button
+    t =    85.47s     Check for interrupting elements affecting "chart.bar.fill" Button
+    t =    85.56s     Synthesize event
+    t =    85.87s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    86.50s Waiting 5.0s for "Streak" StaticText to exist
+    t =    87.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Streak" StaticText`
+    t =    87.52s         Checking existence of `"Streak" StaticText`
+    t =    87.61s Tap Button (First Match)
+    t =    87.62s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    87.62s     Find the Button (First Match)
+    t =    87.71s     Check for interrupting elements affecting "plus" Button
+    t =    87.77s     Synthesize event
+    t =    88.09s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    88.34s Waiting 5.0s for "Add result" NavigationBar to exist
+    t =    89.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Add result" NavigationBar`
+    t =    89.37s         Checking existence of `"Add result" NavigationBar`
+    t =    89.56s Tap "Save" Button
+    t =    89.56s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    89.57s     Find the "Save" Button
+    t =    89.67s     Check for interrupting elements affecting "Save" Button
+    t =    89.80s     Synthesize event
+    t =    90.11s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    90.18s Waiting 5.0s for "25:00" StaticText to exist
+    t =    91.22s     Checking `Expect predicate `existsNoRetry == 1` for object "25:00" StaticText`
+    t =    91.22s         Checking existence of `"25:00" StaticText`
+    t =    91.29s Tap "Today" Button
+    t =    91.29s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    91.29s     Find the "Today" Button
+    t =    91.35s     Check for interrupting elements affecting "house.fill" Button
+    t =    91.41s     Synthesize event
+    t =    91.71s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    92.23s Tap "Settings" Button
+    t =    92.23s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    92.28s     Find the "Settings" Button
+    t =    92.33s     Check for interrupting elements affecting "gearshape" Button
+    t =    92.37s     Synthesize event
+    t =    92.67s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    93.18s Waiting 5.0s for "Settings" NavigationBar to exist
+    t =    94.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Settings" NavigationBar`
+    t =    94.23s         Checking existence of `"Settings" NavigationBar`
+    t =    94.43s Checking existence of `"Decrement" Button`
+    t =    94.70s Find the "Decrement" Button
+    t =    94.94s Waiting 5.0s for "Decrement" Button to exist
+    t =    95.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Decrement" Button`
+    t =    95.97s         Checking existence of `"Decrement" Button`
+    t =    96.21s Tap "Decrement" Button
+    t =    96.21s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    96.22s     Find the "Decrement" Button
+    t =    96.44s     Check for interrupting elements affecting "Decrement" Button
+    t =    96.55s     Synthesize event
+    t =    96.87s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    97.13s Waiting 5.0s for "Training days per week: 4" StaticText to exist
+    t =    98.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Training days per week: 4" StaticText`
+    t =    98.17s         Checking existence of `"Training days per week: 4" StaticText`
+    t =    98.32s Checking existence of `"Daily reminder" Switch`
+    t =    98.49s Swipe up Target Application 'com.roxdaily.trainer.k7q2'
+    t =    98.49s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    98.49s     Find the Target Application 'com.roxdaily.trainer.k7q2'
+    t =    98.59s     Check for interrupting elements affecting "Rox Daily" Application
+    t =    98.69s     Synthesize event
+    t =    99.13s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =    99.92s Checking existence of `"Daily reminder" Switch`
+    t =   100.08s Find the "Daily reminder" Switch
+    t =   100.26s Waiting 5.0s for "Daily reminder" Switch to exist
+    t =   101.30s     Checking `Expect predicate `existsNoRetry == 1` for object "Daily reminder" Switch`
+    t =   101.30s         Checking existence of `"Daily reminder" Switch`
+    t =   101.43s Tap "Daily reminder" Switch[0.92, 0.50]
+    t =   101.43s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   101.44s     Find the "Daily reminder" Switch
+    t =   101.57s     Check for interrupting elements affecting "Daily reminder" Switch
+    t =   101.68s     Synthesize event
+    t =   101.68s         Find the "Daily reminder" Switch
+    t =   101.84s         Find the "Daily reminder" Switch
+    t =   101.97s         Find the "Daily reminder" Switch
+    t =   102.38s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   102.61s Waiting 8.0s for "Allow" Button to exist
+    t =   103.66s     Checking `Expect predicate `existsNoRetry == 1` for object "Allow" Button`
+    t =   103.66s         Checking existence of `"Allow" Button`
+    t =   104.22s Tap "Allow" Button
+    t =   104.22s     Wait for com.apple.springboard to idle
+    t =   104.23s     Find the "Allow" Button
+    t =   104.28s     Check for interrupting elements affecting "Allow" Button
+    t =   104.36s     Synthesize event
+    t =   104.68s     Wait for com.apple.springboard to idle
+    t =   104.99s Checking existence of `"Scheduled daily at 7:00" StaticText`
+    t =   105.45s Waiting 8.0s for "Scheduled daily at 7:00" StaticText to exist
+    t =   106.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Scheduled daily at 7:00" StaticText`
+    t =   106.48s         Checking existence of `"Scheduled daily at 7:00" StaticText`
+    t =   106.61s Tap "Save" Button
+    t =   106.61s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   106.62s     Find the "Save" Button
+    t =   106.81s     Check for interrupting elements affecting "Save" Button
+    t =   106.93s     Synthesize event
+    t =   107.24s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   107.39s Tap "Plan" Button
+    t =   107.39s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   107.91s     Find the "Plan" Button
+    t =   108.16s     Check for interrupting elements affecting "calendar" Button
+    t =   108.20s     Synthesize event
+    t =   108.51s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   109.03s Tap "Plan" Button
+    t =   109.03s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   109.06s     Find the "Plan" Button
+    t =   109.17s     Check for interrupting elements affecting "Plan" Button
+    t =   109.20s     Synthesize event
+    t =   109.52s     Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   109.69s Waiting 5.0s for "1/4" StaticText to exist
+    t =   110.71s     Checking `Expect predicate `existsNoRetry == 1` for object "1/4" StaticText`
+    t =   110.72s         Checking existence of `"1/4" StaticText`
+    t =   111.21s Terminate com.roxdaily.trainer.k7q2:13501
+    t =   112.22s Open com.roxdaily.trainer.k7q2
+    t =   112.22s     Launch com.roxdaily.trainer.k7q2
+    t =   114.78s         Setting up automation session
+    t =   116.42s         Wait for com.roxdaily.trainer.k7q2 to idle
+    t =   118.82s Waiting 8.0s for "Today's session" StaticText to exist
+    t =   119.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Today's session" StaticText`
+    t =   119.86s         Checking existence of `"Today's session" StaticText`
+    t =   120.06s Tear Down
+Test Case '-[RoxDailyUITests.RoxDailyUITests testFullFlow]' passed (120.400 seconds).
+Test Suite 'RoxDailyUITests' passed at 2026-12-22 14:25:24.930.
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.400 (120.404) seconds
+Test Suite 'RoxDailyUITests.xctest' passed at 2026-12-22 14:25:24.933.
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.400 (120.407) seconds
+Test Suite 'All tests' passed at 2026-12-22 14:25:24.934.
+	 Executed 1 test, with 0 failures (0 unexpected) in 120.400 (120.408) seconds
+2026-12-22 14:25:25.683 xcodebuild[2390:11700] [MT] IDETestOperationsObserverDebug: 348.793 elapsed -- Testing started completed.
+2026-12-22 14:25:25.684 xcodebuild[2390:11700] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 14:25:25.684 xcodebuild[2390:11700] [MT] IDETestOperationsObserverDebug: 348.793 sec, +348.793 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/rox-daily/rox-daily/build/Logs/Test/Test-RoxDaily-2026.12.22_14-18-26-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
