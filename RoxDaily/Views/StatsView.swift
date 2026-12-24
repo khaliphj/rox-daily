@@ -4,9 +4,7 @@ struct StatsView: View {
     @EnvironmentObject var store: Store
     @State private var showAdd = false
 
-    static let tests = Benchmark.runs + Lift.allCases.map { $0.title }
-
-    private var imperial: Bool { store.profile?.imperial ?? true }
+    static let tests = ["5K run", "1 km run", "1000 m SkiErg", "1000 m row", "100 wall balls", "PFT fitness test", "Half simulation", "Full simulation", "Race"]
 
     var body: some View {
         NavigationStack {
@@ -21,28 +19,9 @@ struct StatsView: View {
                     .listRowInsets(EdgeInsets())
                 }
 
-                if let week = store.currentWeek {
-                    Section("This week") {
-                        line("Running planned", "about " + Fmt.dist(week.km, imperial: imperial))
-                        if let long = week.longestRun { line("Longest run", "\(long.minutes) min") }
-                        line("Lift sessions", "\(week.liftCount)")
-                    }
-                }
-
-                Section {
-                    ForEach(Lift.allCases) { lift in
-                        line(lift.title, Fmt.load(store.currentMax(lift), imperial: imperial))
-                    }
-                    line("5K", Fmt.clock(store.profile?.fiveKSeconds ?? 0))
-                } header: {
-                    Text("Where you are")
-                } footer: {
-                    Text("Working maxes and the 5K time the plan is using right now.")
-                }
-
                 Section {
                     if store.benchmarks.isEmpty {
-                        Text("Log a 5K or a heavy set with the plus button. Results can update your paces and loads, and the plan asks for a test at the end of every block.")
+                        Text("Log a test now and repeat it every 4-6 weeks to see the plan working. Update your 5K time in Settings when it improves so your paces keep up.")
                             .font(.subheadline).foregroundStyle(Theme.muted)
                     }
                     ForEach(store.benchmarks) { b in
@@ -52,16 +31,7 @@ struct StatsView: View {
                                 Text(b.date.formatted(date: .abbreviated, time: .omitted)).font(.caption).foregroundStyle(Theme.muted)
                             }
                             Spacer()
-                            if let w = b.weight {
-                                VStack(alignment: .trailing) {
-                                    Text("\(Fmt.load(w, imperial: imperial)) x \(b.reps ?? 1)").font(.body.monospacedDigit().weight(.semibold))
-                                    if let m = b.estimatedMax, (b.reps ?? 1) > 1 {
-                                        Text("est. max " + Fmt.load(m, imperial: imperial)).font(.caption).foregroundStyle(Theme.muted)
-                                    }
-                                }
-                            } else {
-                                Text(Fmt.clock(b.seconds)).font(.body.monospacedDigit().weight(.semibold))
-                            }
+                            Text(Fmt.clock(b.seconds)).font(.body.monospacedDigit().weight(.semibold))
                         }
                         .swipeActions {
                             Button("Delete", role: .destructive) { store.deleteBenchmark(b) }
@@ -90,15 +60,7 @@ struct StatsView: View {
                     Button { showAdd = true } label: { Image(systemName: "plus") }
                 }
             }
-            .sheet(isPresented: $showAdd) { AddBenchmark().presentationDetents([.medium, .large]) }
-        }
-    }
-
-    private func line(_ name: String, _ value: String) -> some View {
-        HStack {
-            Text(name)
-            Spacer()
-            Text(value).font(.body.monospacedDigit().weight(.semibold))
+            .sheet(isPresented: $showAdd) { AddBenchmark().presentationDetents([.medium]) }
         }
     }
 
@@ -120,13 +82,6 @@ struct AddBenchmark: View {
     @State private var date = Date()
     @State private var minutes = 25
     @State private var seconds = 0
-    @State private var weight = 135.0
-    @State private var reps = 3
-    @State private var apply = true
-
-    private var imperial: Bool { store.profile?.imperial ?? true }
-    private var lift: Lift? { Lift.allCases.first { $0.title == test } }
-    private var kg: Double { imperial ? weight / Fmt.lbPerKg : weight }
 
     var body: some View {
         NavigationStack {
@@ -135,22 +90,8 @@ struct AddBenchmark: View {
                     ForEach(StatsView.tests, id: \.self) { Text($0).tag($0) }
                 }
                 DatePicker("Date", selection: $date, displayedComponents: .date)
-                if lift != nil {
-                    Stepper("Weight: \(Fmt.load(kg, imperial: imperial))", value: $weight, in: 10...1000, step: imperial ? 5 : 2.5)
-                    Stepper("Reps: \(reps)", value: $reps, in: 1...10)
-                    Toggle("Use for my loads", isOn: $apply)
-                } else {
-                    Stepper("Minutes: \(minutes)", value: $minutes, in: 0...400)
-                    Stepper("Seconds: \(seconds)", value: $seconds, in: 0...59)
-                    if test == Benchmark.fiveK { Toggle("Use for my paces", isOn: $apply) }
-                }
-            }
-            .onChange(of: test) { _, _ in
-                if let lift, let p = store.profile {
-                    let k = imperial ? Fmt.lbPerKg : 1
-                    let step = imperial ? 5.0 : 2.5
-                    weight = (p.max(lift) * 0.85 * k / step).rounded() * step
-                }
+                Stepper("Minutes: \(minutes)", value: $minutes, in: 0...240)
+                Stepper("Seconds: \(seconds)", value: $seconds, in: 0...59)
             }
             .navigationTitle("Add result")
             .navigationBarTitleDisplayMode(.inline)
@@ -158,11 +99,7 @@ struct AddBenchmark: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        if lift != nil {
-                            store.addBenchmark(Benchmark(test: test, date: date, seconds: 0, weight: kg, reps: reps), apply: apply)
-                        } else {
-                            store.addBenchmark(Benchmark(test: test, date: date, seconds: minutes * 60 + seconds), apply: apply)
-                        }
+                        store.addBenchmark(Benchmark(test: test, date: date, seconds: minutes * 60 + seconds))
                         dismiss()
                     }
                 }

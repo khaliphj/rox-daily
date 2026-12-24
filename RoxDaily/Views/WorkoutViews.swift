@@ -88,7 +88,7 @@ struct WorkoutContent: View {
             }
         }
         .sheet(isPresented: $showLog) {
-            LogSheet(workout: workout).presentationDetents(workout.lifts.isEmpty ? [.medium] : [.large])
+            LogSheet(workout: workout).presentationDetents([.medium])
         }
     }
 }
@@ -99,9 +99,6 @@ struct LogSheet: View {
     let workout: Workout
     @State private var rpe = 6.0
     @State private var notes = ""
-    @State private var feel = 0
-
-    private var rated: Bool { !workout.lifts.isEmpty }
 
     var body: some View {
         NavigationStack {
@@ -110,20 +107,6 @@ struct LogSheet: View {
                     VStack(alignment: .leading) {
                         Text("Effort \(Int(rpe)) of 10").font(.headline)
                         Slider(value: $rpe, in: 1...10, step: 1)
-                    }
-                }
-                if rated {
-                    Section {
-                        Picker("Main lifts", selection: $feel) {
-                            Text("Easy").tag(1)
-                            Text("Right").tag(0)
-                            Text("Hard").tag(-1)
-                        }
-                        .pickerStyle(.segmented)
-                    } header: {
-                        Text("How was the weight on " + workout.lifts.map { $0.short }.joined(separator: " and ") + "?")
-                    } footer: {
-                        Text(feel == 0 ? "Right keeps next week on plan." : (feel > 0 ? "Easy adds about 2.5% from next week." : "Hard takes about 5% off from next week."))
                     }
                 }
                 Section("Notes, splits, weights") {
@@ -135,13 +118,12 @@ struct LogSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { store.complete(workout.id, rpe: Int(rpe), notes: notes, feel: rated ? feel : nil); dismiss() }
+                    Button("Save") { store.complete(workout.id, rpe: Int(rpe), notes: notes); dismiss() }
                 }
             }
             .onAppear {
                 rpe = Double(max(1, workout.rpe))
                 notes = store.log(for: workout.id)?.notes ?? ""
-                feel = store.log(for: workout.id)?.feel ?? 0
             }
         }
     }
@@ -237,7 +219,7 @@ struct DayRow: View {
     }
 }
 
-/// Poster-style "for time" session: run on the left, movement on the right.
+/// Poster-style "for time" session: run on the left, station on the right.
 struct BonusDetailView: View {
     let workout: BonusWorkout
 
@@ -278,7 +260,7 @@ struct BonusDetailView: View {
                 }
                 Card {
                     Label("How to run it", systemImage: "lightbulb.fill").font(.caption.weight(.bold)).foregroundStyle(Theme.accent)
-                    Text("Work top to bottom without planned rest. Keep the weights light enough to move well when you are breathing hard, and run at a steady effort rather than sprinting. Warm up for 10 minutes first. Use it in place of a planned session, not on top of one.")
+                    Text("Work top to bottom without planned rest. Use race weight where a station has one, and hold your race run pace rather than sprinting. Warm up for 10 minutes first and log your time in Progress.")
                         .font(.subheadline).foregroundStyle(Theme.ink)
                 }
                 StopwatchCard()

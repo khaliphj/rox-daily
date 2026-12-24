@@ -17,8 +17,9 @@ enum Theme {
         case .easyRun, .longRun, .recovery: return Color(red: 0.13, green: 0.70, blue: 0.47)
         case .intervals, .tempo: return accent
         case .strength: return Color(red: 0.49, green: 0.36, blue: 0.93)
-        case .test: return Color(red: 0.96, green: 0.55, blue: 0.13)
-        case .race: return Color(red: 0.05, green: 0.25, blue: 0.62)
+        case .stations: return Color(red: 0.96, green: 0.55, blue: 0.13)
+        case .compromised: return Color(red: 0.93, green: 0.29, blue: 0.33)
+        case .simulation, .race: return Color(red: 0.05, green: 0.25, blue: 0.62)
         case .rest: return muted
         }
     }

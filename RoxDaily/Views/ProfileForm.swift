@@ -11,26 +11,17 @@ struct ProfileForm: View {
         Binding(get: { profile.fiveKSeconds % 60 }, set: { profile.fiveKSeconds = (profile.fiveKSeconds / 60) * 60 + $0 })
     }
 
-    /// One-rep max for a lift, edited in the athlete's own units.
-    private func max(_ lift: Lift) -> Binding<Double> {
-        let k = profile.imperial ? Fmt.lbPerKg : 1
-        return Binding(get: { profile.max(lift) * k }, set: { profile.maxes[lift.rawValue] = $0 / k })
-    }
-
     var body: some View {
         Section {
-            Picker("Goal", selection: $profile.goal) {
-                ForEach(Goal.allCases) { Text($0.title).tag($0) }
-            }
-            if profile.goal != .open {
-                DatePicker("Race day", selection: $profile.raceDate, in: Cal.day(Date())...Cal.add(730, to: Date()), displayedComponents: .date)
+            DatePicker("Race day", selection: $profile.raceDate, in: Cal.day(Date())...Cal.add(730, to: Date()), displayedComponents: .date)
+            TextField("Home city", text: $profile.city)
+            Picker("Division", selection: $profile.division) {
+                ForEach(Division.allCases) { Text($0.title).tag($0) }
             }
         } header: {
-            Text("Your goal")
+            Text("Your race")
         } footer: {
-            Text(profile.goal == .open
-                 ? "Open-ended training in four-week blocks. Each block ends with a 5K time trial or a lift check."
-                 : "The plan counts back from race day and keeps you lifting all the way in.")
+            Text("HYROX Atlanta is listed for 23-25 April 2027. Set the exact day once you have your ticket. The city localises your news feed.")
         }
 
         Section {
@@ -38,13 +29,10 @@ struct ProfileForm: View {
                 ForEach(Level.allCases) { Text($0.title).tag($0) }
             }
             Stepper("Training days per week: \(profile.daysPerWeek)", value: $profile.daysPerWeek, in: 3...6)
-            Picker("Focus", selection: $profile.bias) {
-                ForEach(Bias.allCases) { Text($0.title).tag($0) }
-            }
         } header: {
             Text("Training")
         } footer: {
-            Text(profile.level.blurb + ". This week shape: " + mix + ".")
+            Text(profile.level.blurb)
         }
 
         Section {
@@ -69,41 +57,15 @@ struct ProfileForm: View {
         }
 
         Section {
-            Picker("Units", selection: $profile.imperial) {
-                Text("lb and miles").tag(true)
-                Text("kg and km").tag(false)
-            }
-            ForEach(Lift.allCases) { lift in
-                Stepper(value: max(lift), in: (profile.imperial ? 45 : 20)...(profile.imperial ? 900 : 400), step: profile.imperial ? 5 : 2.5) {
-                    HStack {
-                        Text(lift.title)
-                        Spacer()
-                        Text(Fmt.load(profile.max(lift), imperial: profile.imperial)).foregroundStyle(Theme.accent).fontWeight(.semibold)
-                    }
-                }
-                .accessibilityLabel(lift.title)
-            }
+            Toggle("Sled", isOn: $profile.hasSled)
+            Toggle("SkiErg", isOn: $profile.hasSkiErg)
+            Toggle("Rower", isOn: $profile.hasRower)
+            Toggle("Wall ball and target", isOn: $profile.hasWallBall)
         } header: {
-            Text("Lifting: your best single rep")
+            Text("Equipment at your gym")
         } footer: {
-            Text("An honest estimate of the most you could lift once. Not sure? Take a weight you can lift five times and add about 15%. Every bar weight in the plan comes from these.")
+            Text("Anything switched off is replaced with the closest substitute in every workout.")
         }
-
-        Section {
-            TextField("Home city", text: $profile.city)
-        } header: {
-            Text("News")
-        } footer: {
-            Text("Used to find races, gyms and running news near you.")
-        }
-    }
-
-    /// Lifts and runs in the chosen week layout, e.g. "3 lifts and 2 runs".
-    private var mix: String {
-        let slots = PlanGenerator.template(days: profile.daysPerWeek, bias: profile.bias).compactMap { $0 }
-        let runs = slots.filter { $0 == .quality || $0 == .easy || $0 == .long }.count
-        let lifts = slots.count - runs
-        return "\(lifts) lift\(lifts == 1 ? "" : "s") and \(runs) run\(runs == 1 ? "" : "s")"
     }
 }
 
@@ -146,7 +108,7 @@ struct OnboardingView: View {
                 .frame(width: 88, height: 88)
                 .background(Color.white, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             Text("Rox Daily").font(.system(size: 40, weight: .bold)).padding(.top, 8)
-            Text("One session a day.\nRun far, lift heavy.")
+            Text("One HYROX workout a day,\nfrom today to your start line.")
                 .font(.body).multilineTextAlignment(.center).opacity(0.9)
             Spacer()
             Button("Get started") { withAnimation { started = true } }
@@ -190,7 +152,7 @@ struct SettingsView: View {
                         dismiss()
                     }
                 } footer: {
-                    Text("Starts the blocks again from today. Your completed sessions are kept.")
+                    Text("Rebuilds the phases from today to race day. Your completed sessions are kept.")
                 }
             }
             .scrollContentBackground(.hidden)

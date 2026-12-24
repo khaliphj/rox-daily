@@ -27,18 +27,19 @@ struct NewsView: View {
                     }
                     SegmentedPills(options: NewsTopic.allCases, selection: $topic) { $0.title(city: city) }
 
-                    if topic == .local {
+                    if topic == .local || topic == .events {
                         Card {
-                            if let p = store.profile, p.goal != .open {
-                                FieldRow(symbol: "flag.checkered", label: "Your race",
-                                         value: p.goal.title + " · " + p.raceDate.formatted(date: .abbreviated, time: .omitted) + " · \(max(store.daysToRace, 0)) days to go")
-                                Divider().overlay(Theme.line)
-                            }
-                            link("Find a race near \(city)", "ticket.fill", search("https://www.google.com/search?q=", "running races near " + city))
+                            FieldRow(symbol: "flag.checkered", label: "Your race", value: "HYROX \(city)")
                             Divider().overlay(Theme.line)
-                            link("Barbell gyms near \(city)", "mappin.and.ellipse", search("https://www.google.com/maps/search/", "barbell gym " + city))
+                            FieldRow(symbol: "calendar", label: "Date",
+                                     value: (store.profile?.raceDate.formatted(date: .long, time: .omitted) ?? "") + " · \(max(store.daysToRace, 0)) days to go")
                             Divider().overlay(Theme.line)
-                            link("Run clubs near \(city)", "figure.run", search("https://www.google.com/maps/search/", "run club " + city))
+                            link("Race finder and tickets", "ticket.fill", "https://hyrox.com/find-my-race/")
+                            Divider().overlay(Theme.line)
+                            link("Training clubs near \(city)", "mappin.and.ellipse",
+                                 "https://www.google.com/maps/search/" + (("HYROX training club " + city).addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? "HYROX"))
+                            Divider().overlay(Theme.line)
+                            link("Current rulebook", "book.fill", "https://hyrox.com/rulebook/")
                         }
                     }
 
@@ -83,10 +84,6 @@ struct NewsView: View {
             .refreshable { await load(force: true) }
             .task(id: topic) { await load(force: false) }
         }
-    }
-
-    private func search(_ base: String, _ words: String) -> String {
-        base + (words.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")
     }
 
     private func link(_ title: String, _ icon: String, _ address: String) -> some View {

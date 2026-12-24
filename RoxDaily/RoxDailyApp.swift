@@ -37,7 +37,7 @@ struct RootView: View {
             TodayView().tabItem { Label("Today", systemImage: "house.fill") }.tag(0)
             PlanView().tabItem { Label("Plan", systemImage: "calendar") }.tag(1)
             TimerView().tabItem { Label("Timer", systemImage: "timer") }.tag(2)
-            GoalView().tabItem { Label("Goal", systemImage: "target") }.tag(3)
+            RaceView().tabItem { Label("Race", systemImage: "flag.checkered") }.tag(3)
             StatsView().tabItem { Label("Progress", systemImage: "chart.bar.fill") }.tag(4)
         }
     }

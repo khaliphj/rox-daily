@@ -1,6 +1,6 @@
 # Rox Daily
 
-A personal iPhone app for hybrid training: one session a day, a lift or a run, with or without a race.
+A personal iPhone app that shows one HYROX workout per day, from today to race day.
 
 ## Install on your iPhone
 
@@ -24,13 +24,12 @@ With a free Apple ID the app must be re-installed every 7 days. A paid developer
 ## What it does
 
 - **Today**: the day's session with warm-up, main set and cool-down, tick-off steps, a stopwatch, and a log for effort and notes.
-- **Plan**: lift days and run days in four-week blocks with a lighter fourth week. Open-ended by default; pick a 10K, half or full marathon and it counts back from race day (Base, Build, Peak, Taper, Race Week). An **Extras** tab holds stand-alone sessions for days away from the plan.
-- **Timer**: interval timer with a ringside bell on every split.
-- **Goal**: run paces, race predictions, this week's bar weights, and the rules the plan follows.
-- **Progress**: sessions completed, streak, hours trained, current maxes and benchmark results.
-- **News** (from the Today header): running, strength and hybrid-training headlines, plus races and gyms near you.
+- **Plan**: every week to race day, in phases (Base, Build, Race Specific, Taper, Race Week) with a lighter week every fourth. A **For Time** tab holds stand-alone run-and-station workouts.
+- **News**: live HYROX headlines for your city, events, workouts and general news, plus links to the race finder and nearby training clubs.
+- **Race**: weights for your division, a guide to each station, and a pacing card for your target time.
+- **Progress**: sessions completed, streak, hours trained, and benchmark results.
 
-Paces come from your 5K time and bar weights from your estimated one-rep maxes. Logging a 5K or a heavy set in Progress updates them, and an Easy / Right / Hard rating after each lift session moves the next week's load.
+Paces come from your 5K time and loads from your division. Update the 5K time in Settings as you get fitter.
 
 ## Layout
 
